@@ -1,25 +1,24 @@
 /* ------------------------------------------------------------------
-   Förderverein Nenndorf – "Dorfzeitung"
-   Papier, Druckerschwärze und das Grün des Glockenturms.
+   Förderverein Nenndorf – ruhig & klar
+   Eine Schrift (Hanken Grotesk), große Grundschrift für gute Lesbarkeit,
+   warmes Weiß, das Grün des Glockenturms als einziger Akzent.
    ------------------------------------------------------------------ */
 
 :root {
-  --paper: #f4efe3;
-  --paper-deep: #e9e1cf;
-  --ink: #1e1c18;
-  --ink-soft: #57524a;
-  --ink-faint: #8a8377;
-  --green: #2f5f3c;
-  --green-deep: #1f4229;
-  --rule: var(--ink);
+  --bg: #fbfaf6;
+  --surface: #f2f0e9;
+  --text: #1d211f;
+  --muted: #5d645f;
+  --line: #dedbd2;
+  --green: #2c5e3b;
+  --green-soft: #e6eee7;
 
-  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --fraktur: 'UnifrakturMaguntia', 'Old English Text MT', serif;
-  --cond: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --page: 72rem;
-  --measure: 37rem;
-  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --wide: 62rem;
+  --text-width: 40rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 6px;
 }
 
 *,
@@ -35,17 +34,18 @@ html {
 
 body {
   margin: 0;
-  color: var(--ink);
-  background-color: var(--paper);
-  /* leichte Papierstruktur */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  font-family: var(--serif);
-  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
-  line-height: 1.6;
-  font-optical-sizing: auto;
-  font-kerning: normal;
-  font-variant-ligatures: common-ligatures;
-  hyphens: auto;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
 }
 
 img {
@@ -55,26 +55,44 @@ img {
 }
 
 a {
-  color: inherit;
+  color: var(--green);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
 }
 a:hover {
-  color: var(--green);
+  text-decoration-thickness: 2px;
+}
+a[href^='mailto:'],
+a[href^='http'] {
+  overflow-wrap: anywhere;
 }
 
 :focus-visible {
-  outline: 2px solid var(--green);
+  outline: 3px solid var(--green);
   outline-offset: 3px;
+  border-radius: 2px;
 }
 
 ::selection {
   background: var(--green);
-  color: var(--paper);
+  color: #fff;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  font-weight: 700;
 }
 
 .wrap {
-  width: min(100% - 2 * var(--gutter), var(--page));
+  width: min(100% - 2 * var(--gutter), var(--wide));
+  margin-inline: auto;
+}
+.narrow {
+  width: min(100% - 2 * var(--gutter), var(--text-width));
   margin-inline: auto;
 }
 
@@ -86,158 +104,123 @@ a:hover {
   left: 1rem;
   top: 1rem;
   z-index: 10;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--text);
+  color: #fff;
   padding: 0.5rem 0.8rem;
 }
 
-/* ------------------------------------------------------------------ Typo-Bausteine */
+/* ------------------------------------------------------------------ Bausteine */
 
-.kicker,
-.meta,
 .label {
-  font-family: var(--cond);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   font-size: 0.8rem;
-  line-height: 1.3;
-}
-.kicker {
-  color: var(--green);
-}
-.meta {
-  color: var(--ink-soft);
-  font-weight: 500;
-}
-
-.headline {
-  font-family: var(--serif);
-  font-weight: 750;
-  font-variation-settings: 'opsz' 60;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  hyphens: manual;
-  margin: 0.3rem 0 0.6rem;
-}
-.headline a {
-  text-decoration: none;
-}
-.headline a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  margin: 0 0 1.25rem;
-  padding-top: 0.45rem;
-  border-top: 3px solid var(--rule);
-}
-.section-head h2 {
-  font-family: var(--cond);
   font-weight: 700;
-  font-size: 1.15rem;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
 }
-.section-head a {
-  margin-left: auto;
-  font-family: var(--cond);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+
+.muted {
+  color: var(--muted);
+}
+
+.page-title {
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.1rem);
+  margin: 0 0 0.5rem;
+}
+
+.arrow-link {
+  font-weight: 700;
   text-decoration: none;
 }
-.section-head a:hover {
+.arrow-link:hover {
   text-decoration: underline;
 }
 
-.more {
-  font-family: var(--cond);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.85rem;
-  color: var(--green);
+/* Zeilenliste: Datum links, Titel rechts (Termine, Beiträge, Archiv) */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.rows li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.25rem 1.25rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rows time,
+.rows .when {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rows a {
+  color: var(--text);
+  font-weight: 700;
   text-decoration: none;
 }
-.more:hover {
+.rows a:hover {
+  color: var(--green);
   text-decoration: underline;
+}
+.rows .sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92em;
+}
+@media (max-width: 34rem) {
+  .rows li {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ------------------------------------------------------------------ Fließtext */
 
-.prose {
-  max-width: var(--measure);
-}
 .prose > * {
   margin-block: 0;
 }
 .prose > * + * {
-  margin-top: 1.05em;
-}
-.prose.dropcap > p:first-of-type::first-letter {
-  float: left;
-  font-family: var(--fraktur);
-  font-size: 4.1em;
-  line-height: 0.82;
-  padding: 0.06em 0.12em 0 0;
-  color: var(--green);
-}
-.prose h2,
-.prose h3,
-.prose h4 {
-  font-weight: 700;
-  line-height: 1.2;
-  margin-top: 1.8em;
-  margin-bottom: 0;
-  text-wrap: balance;
+  margin-top: 1.1em;
 }
 .prose h2 {
-  font-size: 1.45em;
+  font-size: 1.5em;
+  margin-top: 2em;
 }
 .prose h3 {
   font-size: 1.2em;
+  margin-top: 1.8em;
 }
 .prose h4 {
-  font-family: var(--cond);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.95em;
+  font-size: 1em;
+  margin-top: 1.6em;
 }
 .prose ul,
 .prose ol {
-  padding-left: 1.2em;
+  padding-left: 1.3em;
 }
 .prose li + li {
-  margin-top: 0.3em;
+  margin-top: 0.35em;
 }
 .prose li::marker {
   color: var(--green);
 }
 .prose blockquote {
   margin-inline: 0;
-  padding: 0.2em 0 0.2em 1.2em;
+  padding: 0.1em 0 0.1em 1.2em;
   border-left: 3px solid var(--green);
-  font-style: italic;
-  font-size: 1.1em;
+  color: var(--muted);
 }
 .prose hr {
   border: 0;
-  height: 1px;
-  background: var(--rule);
-  width: 6rem;
-  margin: 2.2em auto;
+  border-top: 1px solid var(--line);
+  margin-block: 2.5em;
 }
 .prose img {
   width: 100%;
-  margin-block: 0.4em;
-  filter: saturate(0.92) contrast(1.02);
+  border-radius: var(--radius);
+  margin-block: 0.5em;
 }
 .prose table {
   border-collapse: collapse;
@@ -247,67 +230,12 @@ a:hover {
 .prose th,
 .prose td {
   text-align: left;
-  padding: 0.4em 0.6em 0.4em 0;
-  border-bottom: 1px solid var(--paper-deep);
+  padding: 0.45em 0.75em 0.45em 0;
+  border-bottom: 1px solid var(--line);
 }
-/* Download-Links (PDF) als Aktenvermerk */
-.prose a[href$='.pdf'] {
-  text-decoration-style: dotted;
-}
+/* PDF-Links markieren */
 .prose a[href$='.pdf']::after {
-  content: 'PDF';
-  font-family: var(--cond);
-  font-size: 0.68em;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  vertical-align: 0.2em;
-  margin-left: 0.35em;
-  padding: 0.05em 0.3em;
-  border: 1px solid currentColor;
-  color: var(--green);
-}
-
-/* ------------------------------------------------------------------ Datumsstempel */
-
-.stamp {
-  display: grid;
-  place-content: center;
-  text-align: center;
-  width: 4.1rem;
-  aspect-ratio: 1;
-  border: 2px solid var(--green);
-  color: var(--green);
-  line-height: 1;
-  transform: rotate(-3deg);
-  flex: none;
-}
-.stamp b {
-  font-family: var(--serif);
-  font-size: 1.85rem;
-  font-weight: 750;
-}
-.stamp span {
-  font-family: var(--cond);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.78rem;
-  margin-top: 0.15rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .stamp {
-    transition: transform 0.2s ease;
-  }
-  a:hover .stamp,
-  .notice-item:hover .stamp {
-    transform: rotate(0deg);
-  }
-}
-
-/* Mail-Adressen und URLs nie mit Trennstrich umbrechen */
-a[href^="mailto:"],
-a[href^="http"] {
-  hyphens: none;
-  overflow-wrap: anywhere;
+  content: ' (PDF)';
+  font-size: 0.85em;
+  color: var(--muted);
 }

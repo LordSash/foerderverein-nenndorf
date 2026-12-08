@@ -1,244 +1,72 @@
 ---
-import { url } from '../lib/url';
-import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EventList from '../components/EventList.astro';
-import { getPosts, getUpcomingEvents, getPastEvents, excerpt } from '../lib/content';
-import { longDate, shortDate } from '../lib/dates';
-import { teaserImage } from '../lib/images';
+import { getPosts, getUpcomingEvents } from '../lib/content';
+import { numericDate } from '../lib/dates';
+import { url } from '../lib/url';
 
-const posts = await getPosts();
-const [lead, ...rest] = posts;
-const secondary = rest.slice(0, 3);
-const upcoming = (await getUpcomingEvents()).slice(0, 5);
-const recentPast = (await getPastEvents()).slice(0, 6);
-
-const leadImage = lead && teaserImage('posts', lead);
+const verein = await getEntry('pages', 'verein');
+const intro = verein?.data.intro;
+const posts = (await getPosts()).slice(0, 6);
+const upcoming = (await getUpcomingEvents()).slice(0, 3);
 ---
 
 <Base>
-  <div class="front">
-    {
-      lead ? (
-        <article class="lead">
-          <p class="kicker">
-            {lead.data.category} · <time datetime={lead.data.date.toISOString()}>{longDate(lead.data.date)}</time>
-          </p>
-          <h2 class="headline lead-title">
-            <a href={url(`/${lead.id}/`)}>{lead.data.title}</a>
-          </h2>
-          {leadImage && (
-            <a href={url(`/${lead.id}/`)} class="lead-image" tabindex="-1">
-              <Image src={leadImage.src} alt={leadImage.alt} widths={[640, 960, 1280]} sizes="(max-width: 52rem) 100vw, 46rem" />
-            </a>
-          )}
-          <p class="lead-text">{excerpt(lead, 380)}</p>
-          <a class="more" href={url(`/${lead.id}/`)}>
-            Weiterlesen <span aria-hidden="true">→</span>
-          </a>
-        </article>
-      ) : (
-        <article class="lead">
-          <h2 class="headline lead-title">Noch keine Meldungen</h2>
-          <p>
-            Neue Beiträge als Markdown-Datei in <code>src/content/posts/</code> anlegen.
-          </p>
-        </article>
-      )
-    }
-
-    <aside class="board" aria-labelledby="termine-titel">
-      <div class="section-head">
-        <h2 id="termine-titel">Termine</h2>
-        <a href={url('/events/')}>Alle</a>
-      </div>
-      <EventList events={upcoming} />
-      <p class="board-note">
-        Fragen, Ideen oder Lust mitzumachen? Schreiben Sie uns an{' '}
-        <a href="mailto:info@foerderverein-nenndorf.de">info@foerderverein-nenndorf.de</a>.
+  <div class="narrow">
+    <section class="intro">
+      <h1>{intro?.headline ?? 'Für Jung und Alt in Nenndorf.'}</h1>
+      {intro && <p class="lede">{intro.text}</p>}
+      <p class="links">
+        <a class="arrow-link" href={url('/verein/')}>Über den Verein →</a>
+        <a class="arrow-link" href={url('/verein/#mitglied-werden')}>Mitglied werden →</a>
       </p>
-    </aside>
-  </div>
+    </section>
 
-  {
-    secondary.length > 0 && (
-      <section class="more-news">
-        <div class="section-head">
-          <h2>Weitere Meldungen</h2>
-          <a href={url('/archiv/')}>Archiv</a>
-        </div>
-        <div class="columns">
-          {secondary.map((p) => {
-            const img = teaserImage('posts', p);
-            return (
-              <article class="col">
-                {img && (
-                  <a href={url(`/${p.id}/`)} tabindex="-1">
-                    <Image src={img.src} alt={img.alt} widths={[400, 640]} sizes="(max-width: 52rem) 100vw, 22rem" class="col-image" />
-                  </a>
-                )}
-                <p class="kicker">{p.data.category}</p>
-                <h3 class="headline col-title">
-                  <a href={url(`/${p.id}/`)}>{p.data.title}</a>
-                </h3>
-                <p class="col-text">{excerpt(p, 200)}</p>
-                <p class="meta">{longDate(p.data.date)}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-    )
-  }
+    <section class="block" aria-labelledby="termine">
+      <h2 class="label" id="termine">{upcoming.length > 1 ? 'Nächste Termine' : 'Nächster Termin'}</h2>
+      <EventList events={upcoming} />
+      <p class="more"><a href={url('/events/')}>Alle Termine</a></p>
+    </section>
 
-  {
-    recentPast.length > 0 && (
-      <section class="looking-back">
-        <div class="section-head">
-          <h2>Rückblick</h2>
-          <a href={url('/events/#archiv')}>Alle vergangenen Termine</a>
-        </div>
-        <ul class="ticker">
-          {recentPast.map((e) => (
+    <section class="block" aria-labelledby="neues">
+      <h2 class="label" id="neues">Neues</h2>
+      <ul class="rows">
+        {
+          posts.map((p) => (
             <li>
-              <span class="meta">{shortDate(e.data.start)}{e.data.start.slice(0, 4)}</span>
-              <a href={url(`/event/${e.id}/`)}>{e.data.title}</a>
+              <time datetime={p.data.date.toISOString()}>{numericDate(p.data.date)}</time>
+              <a href={url(`/${p.id}/`)}>{p.data.title}</a>
             </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+          ))
+        }
+      </ul>
+      <p class="more"><a href={url('/archiv/')}>Alle Beiträge</a></p>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .front {
-    display: grid;
-    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
-    gap: 0 clamp(1.5rem, 3.5vw, 3rem);
+  .intro h1 {
+    font-size: clamp(2.3rem, 1.6rem + 3.2vw, 3.6rem);
+    margin: 0 0 1.1rem;
   }
-
-  .lead-title {
-    font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.9rem);
-    margin-bottom: 1.1rem;
-  }
-  .lead-image img {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    filter: saturate(0.9) contrast(1.03);
-  }
-  .lead-text {
-    font-size: 1.15em;
+  .lede {
+    font-size: 1.2em;
     line-height: 1.55;
-    margin: 1rem 0 0.8rem;
-    max-width: 40rem;
+    margin: 0 0 1.4rem;
   }
-  .lead-text::first-letter {
-    float: left;
-    font-family: var(--fraktur);
-    font-size: 4.4em;
-    line-height: 0.8;
-    padding: 0.05em 0.1em 0 0;
-    color: var(--green);
-  }
-
-  .board {
-    border-left: 1px solid var(--rule);
-    padding-left: clamp(1.5rem, 3.5vw, 3rem);
-  }
-  .board-note {
-    margin-top: 1.25rem;
-    padding: 0.9rem 1rem;
-    background: var(--paper-deep);
-    font-size: 0.92rem;
-    line-height: 1.45;
-  }
-  .board-note a {
-    overflow-wrap: anywhere;
-  }
-
-  .more-news,
-  .looking-back {
-    margin-top: clamp(2.5rem, 6vw, 4rem);
-  }
-  .columns {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .col {
-    padding: 0 1.4rem;
-  }
-  .col:first-child {
-    padding-left: 0;
-  }
-  .col:last-child {
-    padding-right: 0;
-  }
-  .col + .col {
-    border-left: 1px solid var(--ink-faint);
-  }
-  .col :global(.col-image) {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    margin-bottom: 0.8rem;
-    filter: saturate(0.9);
-  }
-  .col-title {
-    font-size: 1.4rem;
-  }
-  .col-text {
-    font-size: 0.97rem;
-    margin: 0 0 0.6rem;
-  }
-
-  .ticker {
-    list-style: none;
+  .links {
+    display: flex;
+    gap: 0.5rem 1.75rem;
+    flex-wrap: wrap;
     margin: 0;
-    padding: 0;
-    columns: 2;
-    column-gap: 3rem;
-    column-rule: 1px solid var(--ink-faint);
   }
-  .ticker li {
-    break-inside: avoid;
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 0.75rem;
-    padding: 0.4rem 0;
-    border-bottom: 1px dotted var(--ink-faint);
+  .block {
+    margin-top: clamp(3rem, 8vw, 4.5rem);
   }
-  .ticker a {
-    text-decoration: none;
-  }
-  .ticker a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 52rem) {
-    .front {
-      grid-template-columns: 1fr;
-    }
-    .board {
-      border-left: 0;
-      padding-left: 0;
-      margin-top: 2.5rem;
-    }
-    .columns {
-      grid-template-columns: 1fr;
-    }
-    .col,
-    .col:first-child,
-    .col:last-child {
-      padding: 1.25rem 0;
-    }
-    .col + .col {
-      border-left: 0;
-      border-top: 1px solid var(--ink-faint);
-    }
-    .ticker {
-      columns: 1;
-    }
+  .more {
+    margin: 0.9rem 0 0;
+    font-size: 0.95rem;
   }
 </style>

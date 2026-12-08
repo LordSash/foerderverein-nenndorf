@@ -9,8 +9,7 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: '/', label: 'Aktuelles' },
   { href: '/events/', label: 'Termine' },
   { href: '/archiv/', label: 'Archiv' },
-  { href: '/intern/', label: 'Unterlagen' },
+  { href: '/verein/', label: 'Verein' },
 ];

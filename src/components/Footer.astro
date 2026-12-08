@@ -1,84 +1,53 @@
 ---
-import { url } from '../lib/url';
 import { SITE } from '../lib/site';
-const year = new Date().getFullYear();
+import { url } from '../lib/url';
 ---
 
 <footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-name">
-        <img src={url('/glockenturm-schwarz.png')} alt="" width="40" height="40" />
-        <p>
-          <span class="label">{SITE.kicker}</span><br />
-          <strong>{SITE.name}</strong>
-        </p>
-      </div>
-      <div>
-        <p class="label">Kontakt</p>
-        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-      </div>
-      <div>
-        <p class="label">Verein</p>
-        <ul>
-          <li><a href={url('/intern/')}>Satzung &amp; Mitgliedsantrag</a></li>
-          <li><a href={url('/impressum/')}>Impressum</a></li>
-          <li><a href={url('/datenschutz/')}>Datenschutz</a></li>
-          <li><a href={url('/rss.xml')}>RSS-Feed</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="colophon meta">© {year} · Gesetzt aus Source Serif, Barlow Condensed und UnifrakturMaguntia</p>
+  <div class="wrap footer-inner">
+    <p>
+      {SITE.kicker} {SITE.name}<br />
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+    <ul>
+      <li><a href={url('/verein/')}>Mitglied werden</a></li>
+      <li><a href={url('/impressum/')}>Impressum</a></li>
+      <li><a href={url('/datenschutz/')}>Datenschutz</a></li>
+      <li><a href={url('/rss.xml')}>RSS</a></li>
+    </ul>
   </div>
 </footer>
 
 <style>
   .footer {
-    margin-top: clamp(3rem, 8vw, 6rem);
-    border-top: 3px solid var(--rule);
-    background: var(--paper-deep);
-    padding: 2rem 0 1.5rem;
-    font-size: 0.95rem;
+    margin-top: clamp(4rem, 10vw, 7rem);
+    border-top: 1px solid var(--line);
+    padding-block: 2rem 2.5rem;
+    color: var(--muted);
+    font-size: 0.92rem;
   }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 2rem;
-  }
-  .footer-name {
+  .footer-inner {
     display: flex;
-    gap: 0.9rem;
-    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    flex-wrap: wrap;
   }
-  .footer-name img {
-    width: 2.5rem;
-    opacity: 0.85;
+  p {
+    margin: 0;
+    max-width: 30rem;
   }
-  .footer p {
-    margin: 0 0 0.4rem;
-  }
-  .footer .label {
-    color: var(--ink-soft);
-    font-size: 0.72rem;
-  }
-  .footer ul {
+  ul {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    gap: 0.5rem 1.4rem;
+    flex-wrap: wrap;
   }
-  .footer li + li {
-    margin-top: 0.2rem;
+  a {
+    color: var(--muted);
   }
-  .colophon {
-    margin-top: 2rem !important;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--ink-faint);
-    font-size: 0.72rem;
-  }
-  @media (max-width: 44rem) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-    }
+  a:hover {
+    color: var(--green);
   }
 </style>

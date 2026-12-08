@@ -1,8 +1,8 @@
 ---
-import { url } from '../lib/url';
-// "Aushang": kommende Termine mit Datumsstempel
+// Kommende Termine als schlichte Zeilen
 import type { Event } from '../lib/content';
-import { day, monthShort, eventRange } from '../lib/dates';
+import { rowDate, eventRange } from '../lib/dates';
+import { url } from '../lib/url';
 
 interface Props {
   events: Event[];
@@ -13,64 +13,21 @@ const { events, empty = 'Zurzeit sind keine Termine angekündigt.' } = Astro.pro
 
 {
   events.length ? (
-    <ol class="notice">
+    <ul class="rows">
       {events.map((e) => (
-        <li class="notice-item">
-          <a href={url(`/event/${e.id}/`)}>
-            <span class="stamp" aria-hidden="true">
-              <b>{day(e.data.start)}</b>
-              <span>{monthShort(e.data.start)}</span>
+        <li>
+          <time datetime={e.data.start.slice(0, 10)}>{rowDate(e.data.start)}</time>
+          <span>
+            <a href={url(`/event/${e.id}/`)}>{e.data.title}</a>
+            <span class="sub">
+              {eventRange(e.data.start, e.data.end, e.data.allDay)}
+              {e.data.venue && ` · ${e.data.venue.name}`}
             </span>
-            <span class="notice-body">
-              <strong>{e.data.title}</strong>
-              <span class="meta">{eventRange(e.data.start, e.data.end, e.data.allDay)}</span>
-              {e.data.venue && <span class="notice-venue">{e.data.venue.name}</span>}
-            </span>
-          </a>
+          </span>
         </li>
       ))}
-    </ol>
+    </ul>
   ) : (
-    <p class="notice-empty">{empty}</p>
+    <p class="muted">{empty}</p>
   )
 }
-
-<style>
-  .notice {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .notice-item + .notice-item {
-    border-top: 1px dashed var(--ink-faint);
-  }
-  .notice-item a {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    padding: 0.9rem 0;
-    text-decoration: none;
-  }
-  .notice-body {
-    display: grid;
-    gap: 0.15rem;
-    line-height: 1.25;
-  }
-  .notice-body strong {
-    font-size: 1.08rem;
-    font-weight: 700;
-  }
-  .notice-item a:hover strong {
-    text-decoration: underline;
-  }
-  .notice-venue {
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-  .notice-empty {
-    font-style: italic;
-    color: var(--ink-soft);
-    margin: 0.5rem 0 1rem;
-  }
-</style>

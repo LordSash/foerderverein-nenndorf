@@ -1,10 +1,10 @@
 ---
-import { url } from '../../lib/url';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { getEvents, type Event } from '../../lib/content';
-import { day, monthShort, year, eventRange } from '../../lib/dates';
+import { eventRange } from '../../lib/dates';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const events = await getEvents();
@@ -21,28 +21,20 @@ const mapUrl = d.venue
 const hasBody = (entry.body ?? '').trim().length > 0;
 ---
 
-<Base title={d.title} description={`${eventRange(d.start, d.end, d.allDay)}${d.venue ? ' · ' + d.venue.name : ''}`} compact>
-  <article class="event">
-    <header class="event-head">
-      <span class="stamp big" aria-hidden="true">
-        <b>{day(d.start)}</b>
-        <span>{monthShort(d.start)} {year(d.start)}</span>
-      </span>
-      <div>
-        <p class="kicker">{isPast ? 'Rückblick' : 'Termin'}</p>
-        <h1 class="headline event-title">{d.title}</h1>
-      </div>
-    </header>
+<Base title={d.title} description={`${eventRange(d.start, d.end, d.allDay)}${d.venue ? ' · ' + d.venue.name : ''}`}>
+  <article class="narrow">
+    <p class="label">{isPast ? 'Vergangener Termin' : 'Termin'}</p>
+    <h1 class="page-title">{d.title}</h1>
 
     <dl class="facts">
       <div>
-        <dt class="label">Wann</dt>
+        <dt>Wann</dt>
         <dd>{eventRange(d.start, d.end, d.allDay)}</dd>
       </div>
       {
         d.venue && (
           <div>
-            <dt class="label">Wo</dt>
+            <dt>Wo</dt>
             <dd>
               {d.venue.name}
               {d.venue.address && (
@@ -58,84 +50,53 @@ const hasBody = (entry.body ?? '').trim().length > 0;
       {
         d.cost && (
           <div>
-            <dt class="label">Eintritt</dt>
+            <dt>Eintritt</dt>
             <dd>{d.cost}</dd>
           </div>
         )
       }
     </dl>
 
-    {
-      d.cover && (
-        <figure class="event-cover">
-          <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 46rem) 100vw, 46rem" />
-        </figure>
-      )
-    }
+    {d.cover && <Image class="cover" src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" />}
 
     {
-      hasBody ? (
+      hasBody && (
         <div class="prose">
           <Content />
         </div>
-      ) : null
+      )
     }
 
-    <p class="back"><a class="more" href={url('/events/')}>← Alle Termine</a></p>
+    <p class="back"><a class="arrow-link" href={url('/events/')}>← Alle Termine</a></p>
   </article>
 </Base>
 
 <style>
-  .event {
-    max-width: 46rem;
-    margin-inline: auto;
-  }
-  .event-head {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-    margin-bottom: 1.5rem;
-  }
-  .stamp.big {
-    width: 6rem;
-  }
-  .stamp.big b {
-    font-size: 2.6rem;
-  }
-  .stamp.big span {
-    font-size: 0.72rem;
-  }
-  .event-title {
-    font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.1rem);
-    margin-bottom: 0;
-  }
   .facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 1rem 2rem;
-    margin: 0 0 2rem;
-    padding: 1rem 0;
-    border-block: 1px solid var(--rule);
+    gap: 0.9rem;
+    margin: 1.75rem 0 2.25rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--green-soft);
+    border-radius: var(--radius);
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1rem;
   }
   .facts dt {
-    color: var(--green);
-    font-size: 0.72rem;
-    margin-bottom: 0.2rem;
+    font-weight: 700;
   }
   .facts dd {
     margin: 0;
-    line-height: 1.4;
   }
-  .event-cover {
-    margin: 0 0 2rem;
+  .cover {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
   }
   .back {
     margin-top: 3rem;
-  }
-  @media (max-width: 36rem) {
-    .event-head {
-      flex-direction: column;
-      align-items: flex-start;
-    }
   }
 </style>

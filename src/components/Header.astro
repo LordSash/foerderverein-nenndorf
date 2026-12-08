@@ -1,0 +1,80 @@
+---
+import { NAV, SITE } from '../lib/site';
+import { url, stripBase } from '../lib/url';
+
+const path = stripBase(Astro.url.pathname);
+const isActive = (href: string) =>
+  path.startsWith(href) ||
+  (href === '/events/' && path.startsWith('/event/')) ||
+  (href === '/verein/' && path.startsWith('/intern/'));
+---
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href={url('/')}>
+      <img src={url('/glockenturm-gruen.png')} alt="" width="40" height="40" />
+      <span>{SITE.title}</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding-block: 1.25rem;
+    margin-bottom: clamp(2.5rem, 7vw, 5rem);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .brand img {
+    width: 2.25rem;
+    height: auto;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.25rem 1.6rem;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    padding-block: 0.25rem;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--green);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+</style>

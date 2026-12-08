@@ -1,26 +1,14 @@
 ---
-import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 
-<Base title="Seite nicht gefunden" compact>
-  <div class="gone">
-    <p class="kicker">Fehler 404</p>
-    <h1 class="headline">Diese Ausgabe ist leider vergriffen.</h1>
+<Base title="Seite nicht gefunden">
+  <div class="narrow">
+    <h1 class="page-title">Diese Seite gibt es nicht (mehr).</h1>
     <p>
-      Die gesuchte Seite gibt es nicht (mehr). Vielleicht finden Sie das Gesuchte unter den{' '}
-      <a href={url('/events/')}>Terminen</a>, im <a href={url('/archiv/')}>Archiv</a> oder auf der <a href={url('/')}>Titelseite</a>.
+      Vielleicht finden Sie das Gesuchte bei den <a href={url('/events/')}>Terminen</a>, im
+      <a href={url('/archiv/')}>Archiv</a> oder auf der <a href={url('/')}>Startseite</a>.
     </p>
   </div>
 </Base>
-
-<style>
-  .gone {
-    max-width: var(--measure);
-    margin: 3rem auto;
-    text-align: center;
-  }
-  h1 {
-    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.2rem);
-  }
-</style>

@@ -33,3 +33,9 @@ export function eventRange(start: string, end?: string, allDay = false): string 
 }
 
 export const isoDate = (d: string | Date) => asDate(d).toISOString();
+
+/** Kurzes Datum für Listen: "Sa., 12.12." bzw. mit Jahr "09.09.2026" */
+export const rowDate = (d: string | Date) =>
+  fmt({ weekday: 'short', day: '2-digit', month: '2-digit' }).format(asDate(d));
+export const numericDate = (d: string | Date) =>
+  fmt({ day: '2-digit', month: '2-digit', year: 'numeric' }).format(asDate(d));

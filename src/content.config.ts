@@ -47,7 +47,8 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     updated: z.coerce.date().optional(),
-    navLabel: z.string().optional(),
+    /** Nur für die Seite "verein": Überschrift und Kurztext auf der Startseite */
+    intro: z.object({ headline: z.string(), text: z.string() }).optional(),
     draft: z.boolean().default(false),
     wordpressId: z.number().optional(),
   }),
