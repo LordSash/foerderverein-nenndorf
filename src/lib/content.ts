@@ -5,8 +5,18 @@ export type Event = CollectionEntry<'events'>;
 
 const isLive = ({ data }: { data: { draft?: boolean } }) => import.meta.env.DEV || !data.draft;
 
+/** Beitrag mit Datum in der Zukunft? (Wird erst ab diesem Tag veröffentlicht.) */
+export const isScheduled = (post: Post, now = new Date()) => post.data.date.valueOf() > now.valueOf();
+
+/**
+ * Veröffentlichte Beiträge, neueste zuerst. Beiträge mit Datum in der Zukunft werden erst
+ * ab diesem Tag gebaut – der nächtliche Build schaltet sie frei. In der lokalen Vorschau
+ * (npm run dev) sind sie sichtbar und als "geplant" markiert.
+ */
 export async function getPosts(): Promise<Post[]> {
-  return (await getCollection('posts', isLive)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return (await getCollection('posts', isLive))
+    .filter((p) => import.meta.env.DEV || !isScheduled(p))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
 /** Termine, neueste zuerst. */

@@ -51,3 +51,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub schaltet zeitgesteuerte Workflows in öffentlichen Repos nach 60 Tagen ohne
+  # Aktivität ab – dann würden geplante Beiträge nicht mehr freigeschaltet. Liegt der
+  # letzte Commit über 50 Tage zurück, wird daher ein leerer Commit gesetzt.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repository aktiv halten
+        run: |
+          last=$(git log -1 --format=%ct)
+          age=$(( ( $(date +%s) - last ) / 86400 ))
+          echo "Letzter Commit vor $age Tagen"
+          if [ "$age" -ge 50 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keepalive: zeitgesteuerten Build aktiv halten"
+            git push
+          fi

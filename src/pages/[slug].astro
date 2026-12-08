@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { getPosts } from '../lib/content';
+import { getPosts, isScheduled } from '../lib/content';
 import { longDate, eventRange } from '../lib/dates';
 import { teaserImage } from '../lib/images';
 import { url } from '../lib/url';
@@ -41,6 +41,10 @@ if (props.kind === 'post' && props.entry.data.event && !event) {
   props.kind === 'post' ? (
     <Base title={props.entry.data.title} description={props.entry.data.description} type="article" image={og?.src.src}>
       <article class="narrow">
+        {props.entry.data.draft && <p class="preview-note">Entwurf – nur in der lokalen Vorschau sichtbar.</p>}
+        {!props.entry.data.draft && isScheduled(props.entry) && (
+          <p class="preview-note">Geplant – erscheint am {longDate(props.entry.data.date)}. Nur in der lokalen Vorschau sichtbar.</p>
+        )}
         <header class="head">
           <p class="muted meta">
             <time datetime={props.entry.data.date.toISOString()}>{longDate(props.entry.data.date)}</time>
@@ -103,6 +107,15 @@ if (props.kind === 'post' && props.entry.data.event && !event) {
   }
   .meta {
     margin: 0 0 0.6rem;
+  }
+  .preview-note {
+    margin: 0 0 1.5rem;
+    padding: 0.6rem 1rem;
+    border: 2px dashed var(--muted);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.92rem;
   }
   .event-ref {
     display: grid;

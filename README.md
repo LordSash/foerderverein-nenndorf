@@ -55,6 +55,8 @@ event: "2026/34-nenndorfer-weihnachtsmarkt"   # → src/content/events/2026/12/3
 Der Beitrag erscheint wie gewohnt unter „Neues", im Archiv und im RSS-Feed. Zusätzlich zeigt er oben den Termin an, die Termin-Seite verlinkt „Rückblick lesen →", und in der Terminliste steht ein „Bericht"-Hinweis. Die Ankündigung im Termin bleibt unverändert. Ist der Termin-Name falsch geschrieben, bricht der Build mit einer Fehlermeldung ab (die Seite bleibt dann auf dem alten Stand).
 Mit `draft: true` ist ein Beitrag nur lokal (`npm run dev`) sichtbar.
 
+**Beiträge vorplanen:** Liegt `date` in der Zukunft, wird der Beitrag erst an diesem Tag veröffentlicht – vorher taucht er nirgends auf und ist auch nicht über seine Adresse erreichbar. Freigeschaltet wird er durch den nächtlichen Build (ca. 4–5 Uhr morgens). In der lokalen Vorschau ist er schon sichtbar und als „Geplant“ markiert.
+
 ### Neuer Termin
 
 `src/content/events/2027/12/35-nenndorfer-weihnachtsmarkt/index.md`  →  `/event/2027/35-nenndorfer-weihnachtsmarkt/`
@@ -90,6 +92,8 @@ npm run build     # erzeugt dist/
 ## Veröffentlichung (GitHub Pages)
 
 `.github/workflows/deploy.yml` baut bei jedem Push auf `main`, jede Nacht um ca. 4 Uhr und auf Knopfdruck (Actions → „Run workflow").
+
+Der nächtliche Build räumt vergangene Termine weg und schaltet geplante Beiträge frei. Weil GitHub zeitgesteuerte Workflows in öffentlichen Repos nach 60 Tagen ohne Aktivität abschaltet, setzt der Job `keepalive` nach 50 Tagen ohne Commit automatisch einen leeren Commit.
 
 Einmalige Einrichtung:
 
