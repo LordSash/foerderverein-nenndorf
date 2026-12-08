@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Seite nicht gefunden" compact>
+  <div class="gone">
+    <p class="kicker">Fehler 404</p>
+    <h1 class="headline">Diese Ausgabe ist leider vergriffen.</h1>
+    <p>
+      Die gesuchte Seite gibt es nicht (mehr). Vielleicht finden Sie das Gesuchte unter den{' '}
+      <a href="/events/">Terminen</a>, im <a href="/archiv/">Archiv</a> oder auf der <a href="/">Titelseite</a>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .gone {
+    max-width: var(--measure);
+    margin: 3rem auto;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.2rem);
+  }
+</style>

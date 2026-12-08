@@ -1,0 +1,233 @@
+---
+import { NAV, SITE } from '../lib/site';
+import { getUpcomingEvents } from '../lib/content';
+import { shortDate } from '../lib/dates';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href) || (href === '/events/' && path.startsWith('/event/'));
+
+const next = (await getUpcomingEvents())[0];
+const issue = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' }).format(new Date());
+const Title = path === '/' ? 'h1' : 'p';
+---
+
+<header class:list={['masthead', { compact }]}>
+  <div class="wrap">
+    <div class="nameplate">
+      <a class="ear ear-left" href="/" aria-label="Zur Startseite">
+        <img src="/glockenturm-gruen.png" alt="" width="64" height="64" />
+      </a>
+
+      <Title class="title">
+        <a href="/">
+          <span class="title-kicker">{SITE.kicker}</span>
+          <span class="title-name">Nenndorfer Dorfgemeinschaft <small>e.V.</small></span>
+        </a>
+      </Title>
+
+      <div class="ear ear-right">
+        {
+          next ? (
+            <a href={`/event/${next.id}/`}>
+              <span class="label">Nächster Termin</span>
+              <span class="ear-date">{shortDate(next.data.start)}</span>
+              <span class="ear-text">{next.data.title}</span>
+            </a>
+          ) : (
+            <a href="/events/">
+              <span class="label">Termine</span>
+              <span class="ear-text">Alle Veranstaltungen im Überblick</span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="dateline meta">
+      <span>{SITE.place}</span>
+      <span class="dateline-mid">Ausgabe {issue}</span>
+      <span>Für Jung und Alt</span>
+    </div>
+
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .masthead {
+    padding-top: clamp(1rem, 3vw, 2rem);
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .nameplate {
+    display: grid;
+    grid-template-columns: 9rem 1fr 9rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .title {
+    margin: 0;
+    text-align: center;
+    font-weight: normal;
+  }
+  .title a {
+    text-decoration: none;
+    display: block;
+  }
+  .title a:hover {
+    color: inherit;
+  }
+  .title-kicker {
+    display: block;
+    font-family: var(--cond);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: clamp(0.66rem, 0.55rem + 0.4vw, 0.85rem);
+    color: var(--ink-soft);
+    margin-bottom: 0.35rem;
+  }
+  .title-name {
+    display: block;
+    font-family: var(--fraktur);
+    font-size: clamp(1.9rem, 0.9rem + 3.9vw, 4.1rem);
+    line-height: 1;
+    hyphens: none;
+    text-wrap: balance;
+    letter-spacing: 0.005em;
+  }
+  .title-name small {
+    font-size: 0.42em;
+    vertical-align: 0.15em;
+  }
+
+  .ear {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+  .ear a {
+    text-decoration: none;
+  }
+  .ear-left img {
+    width: 4.25rem;
+    height: auto;
+  }
+  .ear-right a {
+    display: block;
+    border: 1px solid var(--rule);
+    padding: 0.55rem 0.7rem 0.6rem;
+    text-align: left;
+  }
+  .ear-right a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .ear-right a:hover .label {
+    color: var(--paper);
+  }
+  .ear-right .label {
+    display: block;
+    color: var(--green);
+    font-size: 0.7rem;
+  }
+  .ear-date {
+    display: block;
+    font-weight: 750;
+    font-size: 1.35rem;
+    line-height: 1.1;
+  }
+  .ear-text {
+    display: block;
+    font-size: 0.82rem;
+  }
+
+  .dateline {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 4px double var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.35rem 0;
+    font-size: 0.78rem;
+  }
+
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.15rem 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--rule);
+  }
+  nav li + li {
+    border-left: 1px solid var(--ink-faint);
+  }
+  nav a {
+    display: block;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--cond);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  nav a[aria-current='page'] {
+    color: var(--green);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  /* Unterseiten: Kopf kleiner */
+  .compact .title-name {
+    font-size: clamp(1.7rem, 1rem + 2.6vw, 3rem);
+  }
+  .compact .ear-left img {
+    width: 3.2rem;
+  }
+  .compact .nameplate {
+    padding-bottom: 0.6rem;
+  }
+
+  @media (max-width: 52rem) {
+    .nameplate {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .ear-left {
+      justify-self: center;
+    }
+    .ear-right {
+      display: none;
+    }
+    .dateline-mid {
+      display: none;
+    }
+    nav a {
+      padding: 0.5rem 0.7rem;
+      font-size: 0.92rem;
+    }
+  }
+</style>

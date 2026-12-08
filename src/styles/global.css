@@ -1,0 +1,306 @@
+/* ------------------------------------------------------------------
+   Förderverein Nenndorf – "Dorfzeitung"
+   Papier, Druckerschwärze und das Grün des Glockenturms.
+   ------------------------------------------------------------------ */
+
+:root {
+  --paper: #f4efe3;
+  --paper-deep: #e9e1cf;
+  --ink: #1e1c18;
+  --ink-soft: #57524a;
+  --ink-faint: #8a8377;
+  --green: #2f5f3c;
+  --green-deep: #1f4229;
+  --rule: var(--ink);
+
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --fraktur: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+  --cond: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+
+  --page: 72rem;
+  --measure: 37rem;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* leichte Papierstruktur */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  font-family: var(--serif);
+  font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  hyphens: auto;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--green);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.8rem;
+}
+
+/* ------------------------------------------------------------------ Typo-Bausteine */
+
+.kicker,
+.meta,
+.label {
+  font-family: var(--cond);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.kicker {
+  color: var(--green);
+}
+.meta {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.headline {
+  font-family: var(--serif);
+  font-weight: 750;
+  font-variation-settings: 'opsz' 60;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  hyphens: manual;
+  margin: 0.3rem 0 0.6rem;
+}
+.headline a {
+  text-decoration: none;
+}
+.headline a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding-top: 0.45rem;
+  border-top: 3px solid var(--rule);
+}
+.section-head h2 {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+.section-head a {
+  margin-left: auto;
+  font-family: var(--cond);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.section-head a:hover {
+  text-decoration: underline;
+}
+
+.more {
+  font-family: var(--cond);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  color: var(--green);
+  text-decoration: none;
+}
+.more:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ Fließtext */
+
+.prose {
+  max-width: var(--measure);
+}
+.prose > * {
+  margin-block: 0;
+}
+.prose > * + * {
+  margin-top: 1.05em;
+}
+.prose.dropcap > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--fraktur);
+  font-size: 4.1em;
+  line-height: 0.82;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--green);
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 1.8em;
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+.prose h2 {
+  font-size: 1.45em;
+}
+.prose h3 {
+  font-size: 1.2em;
+}
+.prose h4 {
+  font-family: var(--cond);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.95em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: 0.3em;
+}
+.prose li::marker {
+  color: var(--green);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 3px solid var(--green);
+  font-style: italic;
+  font-size: 1.1em;
+}
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--rule);
+  width: 6rem;
+  margin: 2.2em auto;
+}
+.prose img {
+  width: 100%;
+  margin-block: 0.4em;
+  filter: saturate(0.92) contrast(1.02);
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95em;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.4em 0.6em 0.4em 0;
+  border-bottom: 1px solid var(--paper-deep);
+}
+/* Download-Links (PDF) als Aktenvermerk */
+.prose a[href$='.pdf'] {
+  text-decoration-style: dotted;
+}
+.prose a[href$='.pdf']::after {
+  content: 'PDF';
+  font-family: var(--cond);
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  vertical-align: 0.2em;
+  margin-left: 0.35em;
+  padding: 0.05em 0.3em;
+  border: 1px solid currentColor;
+  color: var(--green);
+}
+
+/* ------------------------------------------------------------------ Datumsstempel */
+
+.stamp {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 4.1rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--green);
+  color: var(--green);
+  line-height: 1;
+  transform: rotate(-3deg);
+  flex: none;
+}
+.stamp b {
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  font-weight: 750;
+}
+.stamp span {
+  font-family: var(--cond);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  margin-top: 0.15rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    transition: transform 0.2s ease;
+  }
+  a:hover .stamp,
+  .notice-item:hover .stamp {
+    transform: rotate(0deg);
+  }
+}

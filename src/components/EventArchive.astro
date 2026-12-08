@@ -1,0 +1,92 @@
+---
+// Vergangene Termine, nach Jahren gruppiert, als Tabelle
+import type { Event } from '../lib/content';
+import { shortDate, year } from '../lib/dates';
+
+interface Props {
+  events: Event[];
+}
+const { events } = Astro.props;
+
+const byYear = new Map<number, Event[]>();
+for (const e of events) {
+  const y = year(e.data.start);
+  byYear.set(y, [...(byYear.get(y) ?? []), e]);
+}
+---
+
+{
+  [...byYear].map(([y, list]) => (
+    <section class="year">
+      <h3 class="year-title">{y}</h3>
+      <ul>
+        {list.map((e) => (
+          <li>
+            <time datetime={e.data.start.slice(0, 10)} class="meta">
+              {shortDate(e.data.start)}
+            </time>
+            <a href={`/event/${e.id}/`}>{e.data.title}</a>
+            <span class="where">{e.data.venue?.name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .year {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1.25rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .year-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 750;
+    line-height: 1;
+    color: var(--green);
+    font-variant-numeric: oldstyle-nums;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.3rem 0;
+  }
+  li + li {
+    border-top: 1px dotted var(--ink-faint);
+  }
+  li a {
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
+  .where {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+  @media (max-width: 40rem) {
+    .year {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    li {
+      grid-template-columns: 3.5rem 1fr;
+    }
+    .where {
+      display: none;
+    }
+  }
+</style>

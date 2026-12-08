@@ -1,0 +1,56 @@
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
+
+const localDateTime = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/, 'Format: JJJJ-MM-TT oder JJJJ-MM-TTThh:mm');
+
+/** Beiträge: src/content/posts/<slug>/index.md – erscheinen unter /<slug>/ */
+const posts = defineCollection({
+  loader: glob({ pattern: '**/index.md', base: './src/content/posts', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      category: z.string().default('Allgemein'),
+      description: z.string().optional(),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      draft: z.boolean().default(false),
+      wordpressId: z.number().optional(),
+    }),
+});
+
+/** Termine: src/content/events/<slug>/index.md – erscheinen unter /event/<slug>/ */
+const events = defineCollection({
+  loader: glob({ pattern: '**/index.md', base: './src/content/events', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      start: localDateTime,
+      end: localDateTime.optional(),
+      allDay: z.boolean().default(false),
+      venue: z.object({ name: z.string(), address: z.string().optional() }).optional(),
+      cost: z.string().optional(),
+      website: z.string().optional(),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      draft: z.boolean().default(false),
+      wordpressId: z.number().optional(),
+    }),
+});
+
+/** Feste Seiten (Impressum, Datenschutz, Intern …) – erscheinen unter /<slug>/ */
+const pages = defineCollection({
+  loader: glob({ pattern: '**/index.md', base: './src/content/pages', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: z.object({
+    title: z.string(),
+    updated: z.coerce.date().optional(),
+    navLabel: z.string().optional(),
+    draft: z.boolean().default(false),
+    wordpressId: z.number().optional(),
+  }),
+});
+
+export const collections = { posts, events, pages };

@@ -1,0 +1,75 @@
+---
+// "Aushang": kommende Termine mit Datumsstempel
+import type { Event } from '../lib/content';
+import { day, monthShort, eventRange } from '../lib/dates';
+
+interface Props {
+  events: Event[];
+  empty?: string;
+}
+const { events, empty = 'Zurzeit sind keine Termine angekündigt.' } = Astro.props;
+---
+
+{
+  events.length ? (
+    <ol class="notice">
+      {events.map((e) => (
+        <li class="notice-item">
+          <a href={`/event/${e.id}/`}>
+            <span class="stamp" aria-hidden="true">
+              <b>{day(e.data.start)}</b>
+              <span>{monthShort(e.data.start)}</span>
+            </span>
+            <span class="notice-body">
+              <strong>{e.data.title}</strong>
+              <span class="meta">{eventRange(e.data.start, e.data.end, e.data.allDay)}</span>
+              {e.data.venue && <span class="notice-venue">{e.data.venue.name}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="notice-empty">{empty}</p>
+  )
+}
+
+<style>
+  .notice {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .notice-item + .notice-item {
+    border-top: 1px dashed var(--ink-faint);
+  }
+  .notice-item a {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 0;
+    text-decoration: none;
+  }
+  .notice-body {
+    display: grid;
+    gap: 0.15rem;
+    line-height: 1.25;
+  }
+  .notice-body strong {
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+  .notice-item a:hover strong {
+    text-decoration: underline;
+  }
+  .notice-venue {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .notice-empty {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0.5rem 0 1rem;
+  }
+</style>

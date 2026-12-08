@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventList from '../../components/EventList.astro';
+import EventArchive from '../../components/EventArchive.astro';
+import { getUpcomingEvents, getPastEvents } from '../../lib/content';
+
+const upcoming = await getUpcomingEvents();
+const past = await getPastEvents();
+---
+
+<Base title="Termine" description="Veranstaltungen des Fördervereins Nenndorf – kommende Termine und Rückblick." compact>
+  <h1 class="headline page-title">Termine</h1>
+
+  <div class="layout">
+    <section class="upcoming" aria-labelledby="kommend">
+      <div class="section-head"><h2 id="kommend">Demnächst</h2></div>
+      <EventList events={upcoming} />
+    </section>
+
+    <section id="archiv" class="archive" aria-labelledby="vergangen">
+      <div class="section-head"><h2 id="vergangen">Was bisher geschah</h2></div>
+      <EventArchive events={past} />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-title {
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+    margin-bottom: 1.5rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .upcoming {
+    position: sticky;
+    top: 1rem;
+  }
+  @media (max-width: 52rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .upcoming {
+      position: static;
+    }
+  }
+</style>

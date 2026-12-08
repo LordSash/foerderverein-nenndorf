@@ -1,0 +1,83 @@
+---
+import { SITE } from '../lib/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-name">
+        <img src="/glockenturm-schwarz.png" alt="" width="40" height="40" />
+        <p>
+          <span class="label">{SITE.kicker}</span><br />
+          <strong>{SITE.name}</strong>
+        </p>
+      </div>
+      <div>
+        <p class="label">Kontakt</p>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div>
+        <p class="label">Verein</p>
+        <ul>
+          <li><a href="/intern/">Satzung &amp; Mitgliedsantrag</a></li>
+          <li><a href="/impressum/">Impressum</a></li>
+          <li><a href="/datenschutz/">Datenschutz</a></li>
+          <li><a href="/rss.xml">RSS-Feed</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="colophon meta">© {year} · Gesetzt aus Source Serif, Barlow Condensed und UnifrakturMaguntia</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    border-top: 3px solid var(--rule);
+    background: var(--paper-deep);
+    padding: 2rem 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer-name {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+  .footer-name img {
+    width: 2.5rem;
+    opacity: 0.85;
+  }
+  .footer p {
+    margin: 0 0 0.4rem;
+  }
+  .footer .label {
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+  }
+  .footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .footer li + li {
+    margin-top: 0.2rem;
+  }
+  .colophon {
+    margin-top: 2rem !important;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--ink-faint);
+    font-size: 0.72rem;
+  }
+  @media (max-width: 44rem) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

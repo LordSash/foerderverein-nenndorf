@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, excerpt } from '../../lib/content';
+import { longDate } from '../../lib/dates';
+
+const posts = await getPosts();
+const byYear = new Map<number, typeof posts>();
+for (const p of posts) {
+  const y = p.data.date.getUTCFullYear();
+  byYear.set(y, [...(byYear.get(y) ?? []), p]);
+}
+---
+
+<Base title="Archiv" description="Alle Meldungen des Fördervereins Nenndorf." compact>
+  <h1 class="headline page-title">Archiv</h1>
+  <p class="intro">
+    Alle Meldungen auf einen Blick. Ältere Berichte finden Sie bei den{' '}
+    <a href="/events/#archiv">vergangenen Terminen</a>.
+  </p>
+
+  {
+    [...byYear].map(([y, list]) => (
+      <section class="year">
+        <h2 class="year-title">{y}</h2>
+        <div>
+          {list.map((p) => (
+            <article class="entry">
+              <p class="meta">
+                {longDate(p.data.date)} · {p.data.category}
+              </p>
+              <h3 class="headline entry-title">
+                <a href={`/${p.id}/`}>{p.data.title}</a>
+              </h3>
+              <p class="entry-text">{excerpt(p, 240)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .page-title {
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+    margin-bottom: 0.5rem;
+  }
+  .intro {
+    margin: 0 0 2rem;
+    color: var(--ink-soft);
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1.5rem;
+    border-top: 3px solid var(--rule);
+    padding-top: 1rem;
+    margin-bottom: 2rem;
+  }
+  .year-title {
+    margin: 0;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--green);
+    font-variant-numeric: oldstyle-nums;
+  }
+  .entry + .entry {
+    border-top: 1px solid var(--ink-faint);
+    padding-top: 1rem;
+    margin-top: 1rem;
+  }
+  .entry-title {
+    font-size: 1.6rem;
+    margin: 0.2rem 0 0.4rem;
+  }
+  .entry-text {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  @media (max-width: 40rem) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
