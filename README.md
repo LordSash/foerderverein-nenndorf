@@ -97,4 +97,11 @@ Domain und Basispfad ermittelt der Workflow selbst (`actions/configure-pages`): 
 WP_UPLOADS_DIR=./wp-uploads npm run import:wp
 ```
 
+Alternativ (nur mit Zustimmung des Seitenbetreibers) direkt laden – Cloudflare lässt die Dateien mit Browser-Headern durch:
+
+```bash
+WP_USER_AGENT="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+  npm run import:wp -- --only=assets,posts,events
+```
+
 Achtung: Der Import überschreibt die `index.md`-Dateien. Mit `--only=events` (bzw. `posts`, `pages`, `assets`) lässt er sich einschränken – Impressum und Vereinsseite wurden nach dem Import von Hand bearbeitet, also für Bilder z. B. `npm run import:wp -- --only=assets,posts,events` nutzen.

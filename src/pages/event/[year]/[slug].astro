@@ -60,7 +60,7 @@ const hasBody = (entry.body ?? '').trim().length > 0;
       }
     </dl>
 
-    {d.cover && <Image class="cover" src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" />}
+    {d.cover && <Image class="cover" src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" loading="eager" fetchpriority="high" />}
 
     {
       hasBody && (

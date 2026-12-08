@@ -9,4 +9,4 @@ venue:
 aliases: ["/event/ausfahrt-ostseebad-rerik-mit-mittagessen/"]
 wordpressId: 264
 ---
-[Ausfahrt Ostseebad Rerik mit Mittagessen](https://foerderverein-nenndorf.de/wp-content/uploads/2025/03/2025-08-09-AusfahrtOstseebadRerik.pdf)
+[Ausfahrt Ostseebad Rerik mit Mittagessen](/dokumente/2025-08-09-AusfahrtOstseebadRerik.pdf)

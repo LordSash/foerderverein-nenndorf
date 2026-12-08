@@ -13,13 +13,13 @@ Die Reise startete am Vormittag mit den komfortablen Bussen von K-D-E Bustourist
 
 Das erste Etappenziel hieß Behringen. Dort angekommen, wurden die Ausflügler bereits mit einem reichhaltigen Mittagessen erwartet: Frischer Spargel „satt“, direkt am Tisch serviert, ließ keine kulinarischen Wünsche offen.
 
-![Seniorenausfahrt - Spargelessen](https://foerderverein-nenndorf.de/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-09-at-19.51.49-6-1-768x1024.jpeg)
+![Seniorenausfahrt - Spargelessen](./WhatsApp-Image-2026-06-09-at-19.51.49-6-1.jpeg)
 
 Nach dieser kräftigen Stärkung ging die Fahrt im bequemen Reisebus weiter nach Artlenburg. Hier hieß es „Leinen los!“ : An Bord eines Fahrgasschiffes erlebte die Reisegesellschaft eine gemütliche Schifffahrt inklusive einer Schleusung. Bei einem anschließenden Kaffeegedeck mit Kaffee und leckerer Käsetorte wurde ausgiebig geklönt, gelacht und die Seele auf dem Wasser baumeln gelassen.
 
-![Seniorenausfahrt - Das Schiff](https://foerderverein-nenndorf.de/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-09-at-19.54.30-1024x576.jpeg)
+![Seniorenausfahrt - Das Schiff](./WhatsApp-Image-2026-06-09-at-19.54.30.jpeg)
 
-![Seniorenausfahrt - Schleuse](https://foerderverein-nenndorf.de/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-09-at-19.54.32-768x1024.jpeg)
+![Seniorenausfahrt - Schleuse](./WhatsApp-Image-2026-06-09-at-19.54.32.jpeg)
 
 Glücklich, zufrieden und voller schöner Eindrücke kehrten die Senioren am Abend wieder wohlbehalten nach Hause zurück.
 

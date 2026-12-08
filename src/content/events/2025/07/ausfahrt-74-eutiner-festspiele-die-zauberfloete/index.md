@@ -9,4 +9,4 @@ venue:
 aliases: ["/event/ausfahrt-74-eutiner-festspiele-die-zauberfloete/"]
 wordpressId: 261
 ---
-[Ausfahrt 74. Eutiner Festspiele](https://foerderverein-nenndorf.de/wp-content/uploads/2025/03/2025-07-23-AusfahrtEutinerFestspiele.pdf)
+[Ausfahrt 74. Eutiner Festspiele](/dokumente/2025-07-23-AusfahrtEutinerFestspiele.pdf)

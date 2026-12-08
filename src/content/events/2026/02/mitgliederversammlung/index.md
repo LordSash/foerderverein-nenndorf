@@ -9,4 +9,4 @@ venue:
 aliases: ["/event/mitgliederversammlung/"]
 wordpressId: 286
 ---
-[Einladung zur Mitgliederversammlung am 06.02.2026](https://foerderverein-nenndorf.de/wp-content/uploads/2026/01/2026-02-06-EinladungMitgliederversammlung.pdf)
+[Einladung zur Mitgliederversammlung am 06.02.2026](/dokumente/2026-02-06-EinladungMitgliederversammlung.pdf)

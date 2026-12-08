@@ -9,6 +9,6 @@ venue:
 aliases: ["/event/ausfahrt-bluetenzauber-im-alten-land/"]
 wordpressId: 258
 ---
-[Ausfahrt Blütenzauber „Im Alten Land“](https://foerderverein-nenndorf.de/wp-content/uploads/2025/03/2025-05-04-AusfahrtBluetenzauber.pdf)
+[Ausfahrt Blütenzauber „Im Alten Land“](/dokumente/2025-05-04-AusfahrtBluetenzauber.pdf)
 
 Abfahrt vom Volksbank Parkplatz in Nenndorf

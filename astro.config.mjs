@@ -13,6 +13,11 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
+  // Bilder (auch in Markdown) in mehreren Größen ausliefern, max. Textspaltenbreite
+  image: {
+    layout: 'constrained',
+    responsiveStyles: true,
+  },
   integrations: [
     // Weiterleitungsseiten alter Termin-Adressen (/event/<slug>/) nicht in die Sitemap
     sitemap({ filter: (page) => !/\/event\/[^/]+\/$/.test(new URL(page).pathname) }),

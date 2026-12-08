@@ -9,7 +9,7 @@ venue:
 aliases: ["/event/28-nenndorfer-weihnachtsmarkt/"]
 wordpressId: 133
 ---
-[![Engelschar von 2019](https://foerderverein-nenndorf.de/wp-content/uploads/2024/10/2019-12-14-Engel-1024x541.png)](https://foerderverein-nenndorf.de/wp-content/uploads/2024/10/2019-12-14-Engel.png)
+![Engelschar von 2019](./2019-12-14-Engel.jpg)
 
 _Engelschar von 2019_
 

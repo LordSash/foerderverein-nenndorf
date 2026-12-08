@@ -9,7 +9,7 @@ Große Freude im Unterricht: Unsere Schülerinnen und Schüler dürfen sich übe
 
 Möglich gemacht hat diese tolle Anschaffung unser **Förderverein**, der die Finanzierung des Projekts komplett übernommen hat. Dank dieser wertvollen Unterstützung konnten die Geobretter nach ihrer Fertigstellung der Grundschule übergeben werden und kommen nun fleißig im Unterricht zum Einsatz.
 
-![](https://foerderverein-nenndorf.de/wp-content/uploads/2026/09/IMG_3591-767x1024.jpeg)
+![](./IMG_3591.jpeg)
 
 Auf den stabilen Holzbrettern mit den präzise gesetzten Stiften können die Kinder mit Gummibändern geometrische Formen spannen, Muster entdecken und den Raumgeometrie-Unterricht im wahrsten Sinne des Wortes „begreifen“.
 

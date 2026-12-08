@@ -9,4 +9,4 @@ venue:
 aliases: ["/event/mitgliederversammlung-2025/"]
 wordpressId: 225
 ---
-[Einladung Mitgliederversammlung](https://foerderverein-nenndorf.de/wp-content/uploads/2024/11/2025-01-27-EinladungMitgliederversammlung.pdf)
+[Einladung Mitgliederversammlung](/dokumente/2025-01-27-EinladungMitgliederversammlung.pdf)

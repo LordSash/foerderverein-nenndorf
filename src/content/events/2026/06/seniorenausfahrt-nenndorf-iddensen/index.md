@@ -11,4 +11,4 @@ wordpressId: 292
 ---
 Die Einladung erfolgt über den Ortsrat bzw. den Ortsvorsteher
 
-[Einladung zur Seniorenausfahrt 2026](https://foerderverein-nenndorf.de/wp-content/uploads/2026/01/2026-06-09-Seniorenausfahrt.pdf)
+[Einladung zur Seniorenausfahrt 2026](/dokumente/2026-06-09-Seniorenausfahrt.pdf)

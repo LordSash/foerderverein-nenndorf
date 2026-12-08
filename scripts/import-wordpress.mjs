@@ -16,6 +16,8 @@
  *
  * Blockt der Server die Downloads (Cloudflare), eine Kopie von wp-content/uploads
  * angeben:  WP_UPLOADS_DIR=./wp-uploads npm run import:wp
+ * oder (nur mit Zustimmung des Seitenbetreibers) einen Browser-User-Agent setzen:
+ *   WP_USER_AGENT="Mozilla/5.0 …" npm run import:wp
  */
 import { mkdir, writeFile, access, copyFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -25,6 +27,19 @@ const BASE = process.env.WP_BASE ?? 'https://foerderverein-nenndorf.de';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DRY = process.argv.includes('--dry');
 const UPLOADS_DIR = process.env.WP_UPLOADS_DIR ? path.resolve(process.env.WP_UPLOADS_DIR) : null;
+// Optional: Cloudflare lässt Datei-Downloads nur für Browser durch. Mit Zustimmung des
+// Seitenbetreibers kann für die Downloads ein Browser-User-Agent gesetzt werden.
+const DOWNLOAD_HEADERS = process.env.WP_USER_AGENT
+  ? {
+      'user-agent': process.env.WP_USER_AGENT,
+      accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+      'accept-language': 'de-DE,de;q=0.9',
+      referer: `${BASE}/`,
+      'sec-fetch-dest': 'document',
+      'sec-fetch-mode': 'navigate',
+      'sec-fetch-site': 'same-origin',
+    }
+  : {};
 
 const CONTENT = path.join(ROOT, 'src/content');
 const DOCS_DIR = path.join(ROOT, 'public/dokumente');
@@ -121,7 +136,7 @@ async function download(url, dest) {
     await copyFile(local, dest);
     return true;
   }
-  const res = await fetch(url);
+  const res = await fetch(url, { headers: DOWNLOAD_HEADERS });
   if (!res.ok) return false;
   await mkdir(path.dirname(dest), { recursive: true });
   await writeFile(dest, Buffer.from(await res.arrayBuffer()));

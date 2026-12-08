@@ -6,4 +6,4 @@ allDay: true
 aliases: ["/event/unterstuetzung-der-offenen-jugend-rosengarten/"]
 wordpressId: 201
 ---
-[Danke für Ihre tolle Unterstützung](https://foerderverein-nenndorf.de/wp-content/uploads/2024/11/2024-10-03-OffeneJugendRosengarten.pdf)
+[Danke für Ihre tolle Unterstützung](/dokumente/2024-10-03-OffeneJugendRosengarten.pdf)

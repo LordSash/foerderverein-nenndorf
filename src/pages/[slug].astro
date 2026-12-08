@@ -42,7 +42,7 @@ const og = props.kind === 'post' ? teaserImage(props.entry) : undefined;
         </header>
 
         {props.entry.data.cover && (
-          <Image class="cover" src={props.entry.data.cover} alt={props.entry.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" />
+          <Image class="cover" src={props.entry.data.cover} alt={props.entry.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" loading="eager" fetchpriority="high" />
         )}
 
         <div class="prose">

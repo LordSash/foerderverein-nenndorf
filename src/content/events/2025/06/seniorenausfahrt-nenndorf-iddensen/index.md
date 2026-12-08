@@ -11,4 +11,4 @@ wordpressId: 239
 ---
 Einladung erfolgt über den Ortsrat bzw. Ortsvorsteher
 
-[Seniorenausfahrt Information](https://foerderverein-nenndorf.de/wp-content/uploads/2025/01/2025-06-11-Seniorenausfahrt.pdf)
+[Seniorenausfahrt Information](/dokumente/2025-06-11-Seniorenausfahrt.pdf)
