@@ -304,3 +304,10 @@ a:hover {
     transform: rotate(0deg);
   }
 }
+
+/* Mail-Adressen und URLs nie mit Trennstrich umbrechen */
+a[href^="mailto:"],
+a[href^="http"] {
+  hyphens: none;
+  overflow-wrap: anywhere;
+}
