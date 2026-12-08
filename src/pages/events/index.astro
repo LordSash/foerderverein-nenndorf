@@ -2,10 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import EventList from '../../components/EventList.astro';
 import EventArchive from '../../components/EventArchive.astro';
-import { getUpcomingEvents, getPastEvents } from '../../lib/content';
+import { getUpcomingEvents, getPastEventsSplit } from '../../lib/content';
+import { year } from '../../lib/dates';
 
 const upcoming = await getUpcomingEvents();
-const past = await getPastEvents();
+const { recent, older } = await getPastEventsSplit();
+const olderRange = older.length
+  ? `${year(older.at(-1)!.data.start)}–${year(older[0].data.start)}`
+  : '';
 ---
 
 <Base title="Termine" description="Veranstaltungen des Fördervereins Nenndorf – kommende Termine und Rückblick.">
@@ -19,7 +23,20 @@ const past = await getPastEvents();
 
     <section id="archiv" class="block" aria-labelledby="vergangen">
       <h2 class="label" id="vergangen">Vergangene Termine</h2>
-      <EventArchive events={past} />
+      {recent.length ? <EventArchive events={recent} /> : <p class="muted">Im letzten Jahr gab es keine Termine.</p>}
+
+      {
+        older.length > 0 && (
+          <details class="older">
+            <summary>
+              Ältere Termine anzeigen <span class="muted">({olderRange}, {older.length} Termine)</span>
+            </summary>
+            <div class="older-list">
+              <EventArchive events={older} />
+            </div>
+          </details>
+        )
+      }
     </section>
   </div>
 </Base>
@@ -27,5 +44,22 @@ const past = await getPastEvents();
 <style>
   .block {
     margin-top: 3rem;
+  }
+  .older {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--green);
+    padding-block: 0.25rem;
+  }
+  summary:hover {
+    text-decoration: underline;
+  }
+  .older-list {
+    margin-top: 1.5rem;
   }
 </style>

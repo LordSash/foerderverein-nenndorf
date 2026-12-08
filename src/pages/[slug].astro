@@ -26,7 +26,7 @@ export async function getStaticPaths() {
 
 const props = Astro.props;
 const { Content } = await render(props.entry);
-const og = props.kind === 'post' ? teaserImage('posts', props.entry) : undefined;
+const og = props.kind === 'post' ? teaserImage(props.entry) : undefined;
 ---
 
 {

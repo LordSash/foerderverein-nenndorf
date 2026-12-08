@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { getEvents, type Event } from '../../../lib/content';
+import { eventRange } from '../../../lib/dates';
+import { url } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const events = await getEvents();
+  return events.map((entry) => {
+    const [year, slug] = entry.id.split('/');
+    return { params: { year, slug }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props as { entry: Event };
+const { Content } = await render(entry);
+const d = entry.data;
+const isPast = (d.end ?? d.start).slice(0, 10) < new Date().toISOString().slice(0, 10);
+const mapUrl = d.venue
+  ? `https://www.openstreetmap.org/search?query=${encodeURIComponent([d.venue.name, d.venue.address].filter(Boolean).join(', '))}`
+  : undefined;
+const hasBody = (entry.body ?? '').trim().length > 0;
+---
+
+<Base title={d.title} description={`${eventRange(d.start, d.end, d.allDay)}${d.venue ? ' · ' + d.venue.name : ''}`}>
+  <article class="narrow">
+    <p class="label">{isPast ? 'Vergangener Termin' : 'Termin'}</p>
+    <h1 class="page-title">{d.title}</h1>
+
+    <dl class="facts">
+      <div>
+        <dt>Wann</dt>
+        <dd>{eventRange(d.start, d.end, d.allDay)}</dd>
+      </div>
+      {
+        d.venue && (
+          <div>
+            <dt>Wo</dt>
+            <dd>
+              {d.venue.name}
+              {d.venue.address && (
+                <>
+                  <br />
+                  <a href={mapUrl} rel="noopener">{d.venue.address}</a>
+                </>
+              )}
+            </dd>
+          </div>
+        )
+      }
+      {
+        d.cost && (
+          <div>
+            <dt>Eintritt</dt>
+            <dd>{d.cost}</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    {d.cover && <Image class="cover" src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" />}
+
+    {
+      hasBody && (
+        <div class="prose">
+          <Content />
+        </div>
+      )
+    }
+
+    <p class="back"><a class="arrow-link" href={url('/events/')}>← Alle Termine</a></p>
+  </article>
+</Base>
+
+<style>
+  .facts {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.75rem 0 2.25rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--green-soft);
+    border-radius: var(--radius);
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1rem;
+  }
+  .facts dt {
+    font-weight: 700;
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .cover {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+  }
+  .back {
+    margin-top: 3rem;
+  }
+</style>

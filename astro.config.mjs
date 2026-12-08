@@ -13,7 +13,10 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [
+    // Weiterleitungsseiten alter Termin-Adressen (/event/<slug>/) nicht in die Sitemap
+    sitemap({ filter: (page) => !/\/event\/[^/]+\/$/.test(new URL(page).pathname) }),
+  ],
   markdown: {
     rehypePlugins: [[rehypeBase, { base }]],
   },

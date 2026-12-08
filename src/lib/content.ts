@@ -47,3 +47,18 @@ export function excerpt(entry: { body?: string; data: { description?: string } }
 export function firstImage(entry: { body?: string }): string | undefined {
   return entry.body?.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1];
 }
+
+/** Grenze für "ältere" Termine: heute vor einem Jahr (JJJJ-MM-TT). */
+export function oneYearAgo(now = new Date()): string {
+  const d = new Date(now);
+  d.setUTCFullYear(d.getUTCFullYear() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Vergangene Termine aufgeteilt: aus dem letzten Jahr und ältere. */
+export async function getPastEventsSplit(now = new Date()): Promise<{ recent: Event[]; older: Event[] }> {
+  const cutoff = oneYearAgo(now);
+  const past = await getPastEvents(now);
+  const endDay = (e: Event) => (e.data.end ?? e.data.start).slice(0, 10);
+  return { recent: past.filter((e) => endDay(e) >= cutoff), older: past.filter((e) => endDay(e) < cutoff) };
+}

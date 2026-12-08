@@ -22,9 +22,19 @@ const posts = defineCollection({
     }),
 });
 
-/** Termine: src/content/events/<slug>/index.md – erscheinen unter /event/<slug>/ */
+/**
+ * Termine: src/content/events/<JJJJ>/<MM>/<slug>/index.md – erscheinen unter /event/<JJJJ>/<slug>/.
+ * Die ID ist "<JJJJ>/<slug>"; der Slug muss also nur innerhalb eines Jahres eindeutig sein.
+ */
 const events = defineCollection({
-  loader: glob({ pattern: '**/index.md', base: './src/content/events', generateId: ({ entry }) => entry.split('/')[0] }),
+  loader: glob({
+    pattern: '*/*/*/index.md',
+    base: './src/content/events',
+    generateId: ({ entry }) => {
+      const [year, , slug] = entry.split('/');
+      return `${year}/${slug}`;
+    },
+  }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -37,6 +47,8 @@ const events = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().optional(),
       draft: z.boolean().default(false),
+      /** Frühere Adressen, die auf diesen Termin weiterleiten sollen, z. B. "/event/bosseltour-2/" */
+      aliases: z.array(z.string()).default([]),
       wordpressId: z.number().optional(),
     }),
 });

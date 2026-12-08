@@ -4,12 +4,13 @@
  *
  *   npm run import:wp            # importiert alles, überschreibt vorhandene Dateien
  *   npm run import:wp -- --dry   # zeigt nur, was passieren würde
+ *   npm run import:wp -- --only=events   # nur Termine (auch: posts, pages, assets)
  *
  * Holt Beiträge, Seiten und Termine (Plugin "The Events Calendar") über die
  * REST-API, wandelt das HTML in Markdown um und lädt Bilder und PDFs herunter.
  *
  *   Beiträge  -> src/content/posts/<slug>/index.md  (+ Bilder daneben)
- *   Termine   -> src/content/events/<slug>/index.md (+ Bilder daneben)
+ *   Termine   -> src/content/events/<JJJJ>/<MM>/<slug>/index.md (+ Bilder daneben)
  *   Seiten    -> src/content/pages/<slug>/index.md  (+ Bilder daneben)
  *   PDFs usw. -> public/dokumente/<datei>
  *
@@ -96,6 +97,8 @@ function frontmatter(obj) {
     if (typeof v === 'object' && !Array.isArray(v)) {
       lines.push(`${k}:`);
       for (const [k2, v2] of Object.entries(v)) if (v2) lines.push(`  ${k2}: ${yamlValue(v2)}`);
+    } else if (Array.isArray(v)) {
+      lines.push(`${k}: ${JSON.stringify(v)}`); // JSON-Array ist gültiges YAML
     } else {
       lines.push(`${k}: ${yamlValue(v)}`);
     }
@@ -238,8 +241,8 @@ async function htmlToMarkdown(html, bundleDir) {
 
 // ---------------------------------------------------------------- Import
 
-async function writeBundle(collection, slug, fm, body) {
-  const dir = path.join(CONTENT, collection, slug);
+async function writeBundle(collection, relDir, fm, body) {
+  const dir = path.join(CONTENT, collection, relDir);
   const file = path.join(dir, 'index.md');
   if (DRY) return log(`   (dry) ${path.relative(ROOT, file)}`);
   await mkdir(dir, { recursive: true });
@@ -301,15 +304,33 @@ async function importPages() {
 
 const toLocal = (s) => (s ? s.replace(' ', 'T').slice(0, 16) : undefined); // "2023-12-16 12:00:00" -> "2023-12-16T12:00"
 
+/**
+ * Termine liegen unter events/<JJJJ>/<MM>/<slug>/ und erscheinen unter /event/<JJJJ>/<slug>/.
+ * Der Slug muss daher nur innerhalb eines Jahres eindeutig sein. WordPress-Nummerierungen
+ * ("bosseltour-2") und doppelte Jahreszahlen ("6k-united-2023") werden entfernt, solange
+ * der Slug im Jahr eindeutig bleibt. Die alte Adresse wird als Weiterleitung gespeichert.
+ */
+function eventSlugs(events) {
+  const cleaned = events.map((e) => {
+    const y = e.start_date.slice(0, 4);
+    const slug = e.slug.replace(new RegExp(`-${y}$`), '').replace(/-\d$/, '').replace(new RegExp(`-${y}$`), '');
+    return { e, year: y, slug };
+  });
+  const count = new Map();
+  for (const c of cleaned) count.set(`${c.year}/${c.slug}`, (count.get(`${c.year}/${c.slug}`) ?? 0) + 1);
+  return cleaned.map((c) => ({ ...c, slug: count.get(`${c.year}/${c.slug}`) > 1 ? c.e.slug : c.slug }));
+}
+
 async function importEvents() {
   log('\nTermine …');
   const events = await getAllEvents();
-  for (const e of events) {
-    const dir = path.join(CONTENT, 'events', e.slug);
+  for (const { e, year, slug } of eventSlugs(events)) {
+    const relDir = path.join(year, e.start_date.slice(5, 7), slug);
+    const dir = path.join(CONTENT, 'events', relDir);
     const cover = e.image?.url ? await coverFrom(e.image.url, e.image.alt, dir) : undefined;
     const body = await htmlToMarkdown(e.description, dir);
     const v = e.venue && !Array.isArray(e.venue) ? e.venue : null;
-    await writeBundle('events', e.slug, {
+    await writeBundle('events', relDir, {
       title: stripTags(e.title),
       start: toLocal(e.start_date),
       end: toLocal(e.end_date),
@@ -322,6 +343,7 @@ async function importEvents() {
       website: e.website || undefined,
       cover: cover?.src,
       coverAlt: cover?.alt,
+      aliases: [`/event/${e.slug}/`],
       wordpressId: e.id,
     }, body);
   }
@@ -335,8 +357,11 @@ async function importSiteAssets() {
 }
 
 log(`Import von ${BASE}${DRY ? ' (Probelauf)' : ''}`);
-await importSiteAssets();
-await importPosts();
-await importPages();
-await importEvents();
+// --only=events,posts,pages,assets  (Standard: alles)
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
+const want = (part) => !only || only.includes(part);
+if (want('assets')) await importSiteAssets();
+if (want('posts')) await importPosts();
+if (want('pages')) await importPages();
+if (want('events')) await importEvents();
 log('\nFertig. Bitte die erzeugten Markdown-Dateien einmal durchsehen (git diff).');

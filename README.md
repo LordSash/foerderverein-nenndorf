@@ -10,7 +10,7 @@ Alle Inhalte liegen als Markdown in `src/content/`. Jeder Eintrag ist ein Ordner
 | Was | Ordner | Adresse auf der Website |
 |---|---|---|
 | Beiträge / Meldungen | `src/content/posts/<slug>/` | `/<slug>/` |
-| Termine | `src/content/events/<slug>/` | `/event/<slug>/` |
+| Termine | `src/content/events/<JJJJ>/<MM>/<slug>/` | `/event/<JJJJ>/<slug>/` |
 | Feste Seiten (Impressum, Datenschutz, Unterlagen) | `src/content/pages/<slug>/` | `/<slug>/` |
 | PDFs (Satzung, Protokolle, Flyer) | `public/dokumente/` | `/dokumente/<datei>` |
 
@@ -42,7 +42,7 @@ Mit `draft: true` ist ein Beitrag nur lokal (`npm run dev`) sichtbar.
 
 ### Neuer Termin
 
-`src/content/events/35-nenndorfer-weihnachtsmarkt/index.md`:
+`src/content/events/2027/12/35-nenndorfer-weihnachtsmarkt/index.md`  →  `/event/2027/35-nenndorfer-weihnachtsmarkt/`
 
 ```markdown
 ---
@@ -58,7 +58,11 @@ venue:
 Programm, Infos, [Flyer](/dokumente/2027-12-11-FlyerWeihnachtsmarkt.pdf) …
 ```
 
-Kommende Termine erscheinen automatisch auf der Startseite und unter „Termine", vergangene wandern ins Archiv. Weil die Seite statisch ist, baut die GitHub Action sie dafür **jede Nacht** neu.
+Jahr und Monat im Ordnernamen dienen der Ordnung; das Jahr steht auch in der Adresse. Der Slug muss deshalb nur **innerhalb eines Jahres** eindeutig sein – wiederkehrende Termine heißen jedes Jahr gleich (`2026/09/bosseltour`, `2027/09/bosseltour`).
+
+Wird ein Termin umbenannt oder verschoben, die alte Adresse unter `aliases: ["/event/alter-slug/"]` eintragen – es entsteht automatisch eine Weiterleitung. (Die alten WordPress-Adressen sind so bereits hinterlegt.)
+
+Kommende Termine erscheinen automatisch auf der Startseite und unter „Termine". Vergangene Termine des letzten Jahres stehen darunter, ältere sind zugeklappt („Ältere Termine anzeigen"), bleiben aber unter ihrer Adresse erreichbar. Weil die Seite statisch ist, baut die GitHub Action sie dafür **jede Nacht** neu.
 
 ## Lokal entwickeln
 
@@ -93,4 +97,4 @@ Domain und Basispfad ermittelt der Workflow selbst (`actions/configure-pages`): 
 WP_UPLOADS_DIR=./wp-uploads npm run import:wp
 ```
 
-Achtung: Der Import überschreibt die `index.md`-Dateien. Nach dem Umzug wird er nicht mehr gebraucht.
+Achtung: Der Import überschreibt die `index.md`-Dateien. Mit `--only=events` (bzw. `posts`, `pages`, `assets`) lässt er sich einschränken – Impressum und Vereinsseite wurden nach dem Import von Hand bearbeitet, also für Bilder z. B. `npm run import:wp -- --only=assets,posts,events` nutzen.

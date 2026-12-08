@@ -1,0 +1,33 @@
+---
+// Weiterleitungen von alten Adressen (z. B. WordPress: /event/bosseltour-2/)
+// auf die neue Adresse /event/<JJJJ>/<slug>/. Quelle: "aliases" im Frontmatter.
+import { getEvents } from '../../lib/content';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const events = await getEvents();
+  return events.flatMap((e) =>
+    e.data.aliases
+      .map((a) => a.match(/^\/event\/([^/]+)\/?$/)?.[1])
+      .filter((legacy): legacy is string => Boolean(legacy))
+      .map((legacy) => ({ params: { legacy }, props: { target: url(`/event/${e.id}/`), title: e.data.title } })),
+  );
+}
+
+const { target, title } = Astro.props;
+const absolute = new URL(target, Astro.site);
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={absolute} />
+  </head>
+  <body>
+    <p>Diese Seite ist umgezogen: <a href={target}>{title}</a></p>
+  </body>
+</html>
