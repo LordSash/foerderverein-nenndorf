@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 // Vergangene Termine, nach Jahren gruppiert, als Tabelle
 import type { Event } from '../lib/content';
 import { shortDate, year } from '../lib/dates';
@@ -25,7 +26,7 @@ for (const e of events) {
             <time datetime={e.data.start.slice(0, 10)} class="meta">
               {shortDate(e.data.start)}
             </time>
-            <a href={`/event/${e.id}/`}>{e.data.title}</a>
+            <a href={url(`/event/${e.id}/`)}>{e.data.title}</a>
             <span class="where">{e.data.venue?.name}</span>
           </li>
         ))}

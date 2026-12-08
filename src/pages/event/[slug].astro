@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/url';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -80,7 +81,7 @@ const hasBody = (entry.body ?? '').trim().length > 0;
       ) : null
     }
 
-    <p class="back"><a class="more" href="/events/">← Alle Termine</a></p>
+    <p class="back"><a class="more" href={url('/events/')}>← Alle Termine</a></p>
   </article>
 </Base>
 

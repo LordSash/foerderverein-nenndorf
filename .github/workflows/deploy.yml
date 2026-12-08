@@ -19,24 +19,32 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Schlanker 1-vCPU-Runner – reicht für die kleine statische Seite.
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+      # Liefert Domain und Basispfad: unter github.io "/foerderverein-nenndorf",
+      # sobald die eigene Domain eingerichtet ist, automatisch leer.
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
         env:
           TZ: Europe/Berlin
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          ASTRO_TELEMETRY_DISABLED: 1
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

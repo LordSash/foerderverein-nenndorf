@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EventList from '../components/EventList.astro';
@@ -24,15 +25,15 @@ const leadImage = lead && teaserImage('posts', lead);
             {lead.data.category} · <time datetime={lead.data.date.toISOString()}>{longDate(lead.data.date)}</time>
           </p>
           <h2 class="headline lead-title">
-            <a href={`/${lead.id}/`}>{lead.data.title}</a>
+            <a href={url(`/${lead.id}/`)}>{lead.data.title}</a>
           </h2>
           {leadImage && (
-            <a href={`/${lead.id}/`} class="lead-image" tabindex="-1">
+            <a href={url(`/${lead.id}/`)} class="lead-image" tabindex="-1">
               <Image src={leadImage.src} alt={leadImage.alt} widths={[640, 960, 1280]} sizes="(max-width: 52rem) 100vw, 46rem" />
             </a>
           )}
           <p class="lead-text">{excerpt(lead, 380)}</p>
-          <a class="more" href={`/${lead.id}/`}>
+          <a class="more" href={url(`/${lead.id}/`)}>
             Weiterlesen <span aria-hidden="true">→</span>
           </a>
         </article>
@@ -49,7 +50,7 @@ const leadImage = lead && teaserImage('posts', lead);
     <aside class="board" aria-labelledby="termine-titel">
       <div class="section-head">
         <h2 id="termine-titel">Termine</h2>
-        <a href="/events/">Alle</a>
+        <a href={url('/events/')}>Alle</a>
       </div>
       <EventList events={upcoming} />
       <p class="board-note">
@@ -64,7 +65,7 @@ const leadImage = lead && teaserImage('posts', lead);
       <section class="more-news">
         <div class="section-head">
           <h2>Weitere Meldungen</h2>
-          <a href="/archiv/">Archiv</a>
+          <a href={url('/archiv/')}>Archiv</a>
         </div>
         <div class="columns">
           {secondary.map((p) => {
@@ -72,13 +73,13 @@ const leadImage = lead && teaserImage('posts', lead);
             return (
               <article class="col">
                 {img && (
-                  <a href={`/${p.id}/`} tabindex="-1">
+                  <a href={url(`/${p.id}/`)} tabindex="-1">
                     <Image src={img.src} alt={img.alt} widths={[400, 640]} sizes="(max-width: 52rem) 100vw, 22rem" class="col-image" />
                   </a>
                 )}
                 <p class="kicker">{p.data.category}</p>
                 <h3 class="headline col-title">
-                  <a href={`/${p.id}/`}>{p.data.title}</a>
+                  <a href={url(`/${p.id}/`)}>{p.data.title}</a>
                 </h3>
                 <p class="col-text">{excerpt(p, 200)}</p>
                 <p class="meta">{longDate(p.data.date)}</p>
@@ -95,13 +96,13 @@ const leadImage = lead && teaserImage('posts', lead);
       <section class="looking-back">
         <div class="section-head">
           <h2>Rückblick</h2>
-          <a href="/events/#archiv">Alle vergangenen Termine</a>
+          <a href={url('/events/#archiv')}>Alle vergangenen Termine</a>
         </div>
         <ul class="ticker">
           {recentPast.map((e) => (
             <li>
               <span class="meta">{shortDate(e.data.start)}{e.data.start.slice(0, 4)}</span>
-              <a href={`/event/${e.id}/`}>{e.data.title}</a>
+              <a href={url(`/event/${e.id}/`)}>{e.data.title}</a>
             </li>
           ))}
         </ul>

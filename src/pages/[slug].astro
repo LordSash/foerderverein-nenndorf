@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 // Beiträge und feste Seiten liegen – wie bei WordPress – direkt unter /<slug>/
 import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
@@ -53,13 +54,13 @@ const og = props.kind === 'post' ? teaserImage('posts', props.entry) : undefined
 
         <nav class="pager" aria-label="Weitere Meldungen">
           {props.prev ? (
-            <a href={`/${props.prev.id}/`} rel="prev">
+            <a href={url(`/${props.prev.id}/`)} rel="prev">
               <span class="label">← Ältere Meldung</span>
               <span>{props.prev.data.title}</span>
             </a>
           ) : <span />}
           {props.next && (
-            <a href={`/${props.next.id}/`} rel="next" class="pager-next">
+            <a href={url(`/${props.next.id}/`)} rel="next" class="pager-next">
               <span class="label">Neuere Meldung →</span>
               <span>{props.next.data.title}</span>
             </a>

@@ -1,4 +1,5 @@
 ---
+import { url, stripBase } from '../lib/url';
 import { NAV, SITE } from '../lib/site';
 import { getUpcomingEvents } from '../lib/content';
 import { shortDate } from '../lib/dates';
@@ -8,7 +9,7 @@ interface Props {
 }
 const { compact = false } = Astro.props;
 
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const isActive = (href: string) =>
   href === '/' ? path === '/' : path.startsWith(href) || (href === '/events/' && path.startsWith('/event/'));
 
@@ -20,12 +21,12 @@ const Title = path === '/' ? 'h1' : 'p';
 <header class:list={['masthead', { compact }]}>
   <div class="wrap">
     <div class="nameplate">
-      <a class="ear ear-left" href="/" aria-label="Zur Startseite">
-        <img src="/glockenturm-gruen.png" alt="" width="64" height="64" />
+      <a class="ear ear-left" href={url('/')} aria-label="Zur Startseite">
+        <img src={url('/glockenturm-gruen.png')} alt="" width="64" height="64" />
       </a>
 
       <Title class="title">
-        <a href="/">
+        <a href={url('/')}>
           <span class="title-kicker">{SITE.kicker}</span>
           <span class="title-name">Nenndorfer Dorfgemeinschaft <small>e.V.</small></span>
         </a>
@@ -34,13 +35,13 @@ const Title = path === '/' ? 'h1' : 'p';
       <div class="ear ear-right">
         {
           next ? (
-            <a href={`/event/${next.id}/`}>
+            <a href={url(`/event/${next.id}/`)}>
               <span class="label">Nächster Termin</span>
               <span class="ear-date">{shortDate(next.data.start)}</span>
               <span class="ear-text">{next.data.title}</span>
             </a>
           ) : (
-            <a href="/events/">
+            <a href={url('/events/')}>
               <span class="label">Termine</span>
               <span class="ear-text">Alle Veranstaltungen im Überblick</span>
             </a>
@@ -60,7 +61,7 @@ const Title = path === '/' ? 'h1' : 'p';
         {
           NAV.map((item) => (
             <li>
-              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>

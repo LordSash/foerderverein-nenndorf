@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -8,7 +9,7 @@ import Base from '../layouts/Base.astro';
     <h1 class="headline">Diese Ausgabe ist leider vergriffen.</h1>
     <p>
       Die gesuchte Seite gibt es nicht (mehr). Vielleicht finden Sie das Gesuchte unter den{' '}
-      <a href="/events/">Terminen</a>, im <a href="/archiv/">Archiv</a> oder auf der <a href="/">Titelseite</a>.
+      <a href={url('/events/')}>Terminen</a>, im <a href={url('/archiv/')}>Archiv</a> oder auf der <a href={url('/')}>Titelseite</a>.
     </p>
   </div>
 </Base>

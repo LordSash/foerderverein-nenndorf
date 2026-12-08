@@ -76,7 +76,9 @@ Einmalige Einrichtung:
 
 1. Repository auf GitHub anlegen und pushen.
 2. *Settings → Pages → Build and deployment → Source:* **GitHub Actions**.
-3. *Settings → Pages → Custom domain:* `foerderverein-nenndorf.de` eintragen, „Enforce HTTPS" aktivieren (die Datei `public/CNAME` ist schon da).
+3. *Settings → Pages → Custom domain:* `foerderverein-nenndorf.de` eintragen, „Enforce HTTPS" aktivieren, danach den Workflow einmal neu starten.
+
+Domain und Basispfad ermittelt der Workflow selbst (`actions/configure-pages`): ohne eigene Domain läuft die Seite unter `https://lordsash.github.io/foerderverein-nenndorf/`, mit Domain direkt unter `/`. In Vorlagen interne Links deshalb immer mit `url('/pfad/')` aus `src/lib/url.ts` schreiben; in Markdown funktionieren normale Links wie `/dokumente/x.pdf` automatisch.
 4. DNS bei Cloudflare umstellen:
    - `A`-Records für `foerderverein-nenndorf.de` auf `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME` `www` → `<github-benutzer>.github.io`

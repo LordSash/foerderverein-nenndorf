@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 import { SITE } from '../lib/site';
 const year = new Date().getFullYear();
 ---
@@ -7,7 +8,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-name">
-        <img src="/glockenturm-schwarz.png" alt="" width="40" height="40" />
+        <img src={url('/glockenturm-schwarz.png')} alt="" width="40" height="40" />
         <p>
           <span class="label">{SITE.kicker}</span><br />
           <strong>{SITE.name}</strong>
@@ -20,10 +21,10 @@ const year = new Date().getFullYear();
       <div>
         <p class="label">Verein</p>
         <ul>
-          <li><a href="/intern/">Satzung &amp; Mitgliedsantrag</a></li>
-          <li><a href="/impressum/">Impressum</a></li>
-          <li><a href="/datenschutz/">Datenschutz</a></li>
-          <li><a href="/rss.xml">RSS-Feed</a></li>
+          <li><a href={url('/intern/')}>Satzung &amp; Mitgliedsantrag</a></li>
+          <li><a href={url('/impressum/')}>Impressum</a></li>
+          <li><a href={url('/datenschutz/')}>Datenschutz</a></li>
+          <li><a href={url('/rss.xml')}>RSS-Feed</a></li>
         </ul>
       </div>
     </div>

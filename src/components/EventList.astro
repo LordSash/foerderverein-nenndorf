@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/url';
 // "Aushang": kommende Termine mit Datumsstempel
 import type { Event } from '../lib/content';
 import { day, monthShort, eventRange } from '../lib/dates';
@@ -15,7 +16,7 @@ const { events, empty = 'Zurzeit sind keine Termine angekündigt.' } = Astro.pro
     <ol class="notice">
       {events.map((e) => (
         <li class="notice-item">
-          <a href={`/event/${e.id}/`}>
+          <a href={url(`/event/${e.id}/`)}>
             <span class="stamp" aria-hidden="true">
               <b>{day(e.data.start)}</b>
               <span>{monthShort(e.data.start)}</span>
