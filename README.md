@@ -38,6 +38,21 @@ _Der Förderverein_
 ```
 
 Ohne Titelbild wird das erste Bild im Text als Vorschau auf der Startseite verwendet.
+
+#### Bericht zu einem Termin
+
+Ein Rückblick auf eine Veranstaltung ist ein ganz normaler Beitrag – mit einer zusätzlichen Zeile `event`, die auf den Termin zeigt (Jahr + Ordnername des Termins):
+
+```markdown
+---
+title: "So war der 34. Nenndorfer Weihnachtsmarkt"
+date: "2026-12-15"
+category: "Veranstaltungsberichte"
+event: "2026/34-nenndorfer-weihnachtsmarkt"   # → src/content/events/2026/12/34-nenndorfer-weihnachtsmarkt/
+---
+```
+
+Der Beitrag erscheint wie gewohnt unter „Neues", im Archiv und im RSS-Feed. Zusätzlich zeigt er oben den Termin an, die Termin-Seite verlinkt „Rückblick lesen →", und in der Terminliste steht ein „Bericht"-Hinweis. Die Ankündigung im Termin bleibt unverändert. Ist der Termin-Name falsch geschrieben, bricht der Build mit einer Fehlermeldung ab (die Seite bleibt dann auf dem alten Stand).
 Mit `draft: true` ist ein Beitrag nur lokal (`npm run dev`) sichtbar.
 
 ### Neuer Termin

@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { getEvents, type Event } from '../../../lib/content';
-import { eventRange } from '../../../lib/dates';
+import { getEvents, getReportsByEvent, type Event } from '../../../lib/content';
+import { eventRange, longDate } from '../../../lib/dates';
 import { url } from '../../../lib/url';
 
 export async function getStaticPaths() {
@@ -22,6 +22,7 @@ const mapUrl = d.venue
   ? `https://www.openstreetmap.org/search?query=${encodeURIComponent([d.venue.name, d.venue.address].filter(Boolean).join(', '))}`
   : undefined;
 const hasBody = (entry.body ?? '').trim().length > 0;
+const reports = (await getReportsByEvent()).get(entry.id) ?? [];
 ---
 
 <Base title={d.title} description={`${eventRange(d.start, d.end, d.allDay)}${d.venue ? ' · ' + d.venue.name : ''}`}>
@@ -60,6 +61,16 @@ const hasBody = (entry.body ?? '').trim().length > 0;
       }
     </dl>
 
+    {
+      reports.map((r) => (
+        <a class="report" href={url(`/${r.id}/`)}>
+          <span class="label">Bericht vom {longDate(r.data.date)}</span>
+          <strong>{r.data.title}</strong>
+          <span class="read">Rückblick lesen →</span>
+        </a>
+      ))
+    }
+
     {d.cover && <Image class="cover" src={d.cover} alt={d.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" loading="eager" fetchpriority="high" />}
 
     {
@@ -93,6 +104,33 @@ const hasBody = (entry.body ?? '').trim().length > 0;
   }
   .facts dd {
     margin: 0;
+  }
+  .report {
+    display: grid;
+    gap: 0.15rem;
+    margin: -1rem 0 2.25rem;
+    padding: 1rem 1.2rem;
+    border: 2px solid var(--green);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .report + .report {
+    margin-top: -1.5rem;
+  }
+  .report .label {
+    margin: 0 0 0.2rem;
+  }
+  .report strong {
+    font-size: 1.1em;
+  }
+  .report .read {
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 0.3rem;
+  }
+  .report:hover strong {
+    text-decoration: underline;
   }
   .cover {
     width: 100%;

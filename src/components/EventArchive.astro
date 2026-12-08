@@ -1,6 +1,6 @@
 ---
 // Vergangene Termine, nach Jahren gruppiert
-import type { Event } from '../lib/content';
+import { getReportsByEvent, type Event } from '../lib/content';
 import { shortDate, year } from '../lib/dates';
 import { url } from '../lib/url';
 
@@ -8,6 +8,7 @@ interface Props {
   events: Event[];
 }
 const { events } = Astro.props;
+const reports = await getReportsByEvent();
 
 const byYear = new Map<number, Event[]>();
 for (const e of events) {
@@ -26,6 +27,7 @@ for (const e of events) {
             <time datetime={e.data.start.slice(0, 10)}>{shortDate(e.data.start)}</time>
             <span>
               <a href={url(`/event/${e.id}/`)}>{e.data.title}</a>
+              {reports.has(e.id) && <span class="tag">Bericht</span>}
               {e.data.venue && <span class="sub">{e.data.venue.name}</span>}
             </span>
           </li>
@@ -36,6 +38,17 @@ for (const e of events) {
 }
 
 <style>
+  .tag {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 700;
+    vertical-align: 0.15em;
+  }
   .year + .year {
     margin-top: 2.5rem;
   }

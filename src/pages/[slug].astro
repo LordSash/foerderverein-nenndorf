@@ -1,10 +1,10 @@
 ---
 // Beiträge und feste Seiten liegen – wie bei WordPress – direkt unter /<slug>/
 import { Image } from 'astro:assets';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/content';
-import { longDate } from '../lib/dates';
+import { longDate, eventRange } from '../lib/dates';
 import { teaserImage } from '../lib/images';
 import { url } from '../lib/url';
 
@@ -27,6 +27,14 @@ export async function getStaticPaths() {
 const props = Astro.props;
 const { Content } = await render(props.entry);
 const og = props.kind === 'post' ? teaserImage(props.entry) : undefined;
+// Bericht zu einem Termin? Dann den Termin oben verlinken.
+const event = props.kind === 'post' && props.entry.data.event ? await getEntry(props.entry.data.event) : undefined;
+if (props.kind === 'post' && props.entry.data.event && !event) {
+  throw new Error(
+    `Beitrag "${props.entry.id}": Termin "${props.entry.data.event.id}" gibt es nicht. ` +
+      `Erwartet wird "<JJJJ>/<ordnername>", z. B. "2026/34-nenndorfer-weihnachtsmarkt".`,
+  );
+}
 ---
 
 {
@@ -40,6 +48,17 @@ const og = props.kind === 'post' ? teaserImage(props.entry) : undefined;
           </p>
           <h1 class="page-title">{props.entry.data.title}</h1>
         </header>
+
+        {event && (
+          <a class="event-ref" href={url(`/event/${event.id}/`)}>
+            <span class="label">Bericht zum Termin</span>
+            <strong>{event.data.title}</strong>
+            <span class="muted">
+              {eventRange(event.data.start, event.data.end, event.data.allDay)}
+              {event.data.venue && ` · ${event.data.venue.name}`}
+            </span>
+          </a>
+        )}
 
         {props.entry.data.cover && (
           <Image class="cover" src={props.entry.data.cover} alt={props.entry.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(max-width: 42rem) 100vw, 40rem" loading="eager" fetchpriority="high" />
@@ -84,6 +103,26 @@ const og = props.kind === 'post' ? teaserImage(props.entry) : undefined;
   }
   .meta {
     margin: 0 0 0.6rem;
+  }
+  .event-ref {
+    display: grid;
+    gap: 0.1rem;
+    margin: -0.5rem 0 2rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--green-soft);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .event-ref .label {
+    margin: 0 0 0.2rem;
+  }
+  .event-ref:hover strong {
+    color: var(--green);
+    text-decoration: underline;
+  }
+  .event-ref .muted {
+    font-size: 0.92em;
   }
   .cover {
     width: 100%;

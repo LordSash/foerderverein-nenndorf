@@ -62,3 +62,13 @@ export async function getPastEventsSplit(now = new Date()): Promise<{ recent: Ev
   const endDay = (e: Event) => (e.data.end ?? e.data.start).slice(0, 10);
   return { recent: past.filter((e) => endDay(e) >= cutoff), older: past.filter((e) => endDay(e) < cutoff) };
 }
+
+/** Beiträge, die zu einem Termin gehören (Berichte), je Termin-ID – neueste zuerst. */
+export async function getReportsByEvent(): Promise<Map<string, Post[]>> {
+  const map = new Map<string, Post[]>();
+  for (const p of await getPosts()) {
+    if (!p.data.event) continue;
+    map.set(p.data.event.id, [...(map.get(p.data.event.id) ?? []), p]);
+  }
+  return map;
+}

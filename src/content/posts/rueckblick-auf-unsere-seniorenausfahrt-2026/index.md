@@ -3,6 +3,7 @@ title: "Rückblick auf unsere Seniorenausfahrt 2026"
 date: "2026-06-16"
 category: "Veranstaltungsberichte"
 description: "Im Juni 2026 war es so weit: Der Ortsrat Nenndorf lud mit tatkräftiger Unterstützung des Fördervereins für Jugend- und Altenhilfe der Nenndorfer Dorfgemeinschaft e. V. zur diesjährigen Seniorenausfahrt ein. Rund…"
+event: "2026/seniorenausfahrt-nenndorf-iddensen"
 wordpressId: 359
 ---
 Im Juni 2026 war es so weit: Der Ortsrat Nenndorf lud mit tatkräftiger Unterstützung des Fördervereins für Jugend- und Altenhilfe der Nenndorfer Dorfgemeinschaft e. V. zur diesjährigen Seniorenausfahrt ein. Rund 100 gut gelaunte Seniorinnen und Senioren folgten der Einladung und machten sich gemeinsam auf den Weg zu einem unvergesslichen Tagesausflug.

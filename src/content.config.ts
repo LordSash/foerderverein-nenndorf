@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
@@ -17,6 +17,8 @@ const posts = defineCollection({
       description: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      /** Termin, zu dem dieser Beitrag gehört (Bericht/Rückblick), z. B. "2026/34-nenndorfer-weihnachtsmarkt" */
+      event: reference('events').optional(),
       draft: z.boolean().default(false),
       wordpressId: z.number().optional(),
     }),

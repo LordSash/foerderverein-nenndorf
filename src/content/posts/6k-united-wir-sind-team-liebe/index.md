@@ -4,6 +4,7 @@ date: "2026-07-06"
 category: "Allgemein"
 description: "Ein ganz besonderes Erlebnis hatten 85 Kinder aus Nenndorf und Umgebung gemeinsam mit Musiklehrerin Silke Ribbach und ihren Betreuerinnen und Betreuern: Am 1. Juli, dem Zeugnistag, ging es zum 6K…"
 cover: "./20260701_150238_6KUnited-2.jpg"
+event: "2026/6k-united-kinderchoere"
 wordpressId: 380
 ---
 Ein ganz besonderes Erlebnis hatten 85 Kinder aus Nenndorf und Umgebung gemeinsam mit Musiklehrerin Silke Ribbach und ihren Betreuerinnen und Betreuern: Am 1. Juli, dem Zeugnistag, ging es zum 6K United!-Konzert in die Barclays Arena nach Hamburg.
